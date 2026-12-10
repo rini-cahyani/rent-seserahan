@@ -1,4 +1,3 @@
-
 @extends('layouts.admin')
 
 @section('title', 'Laporan Penyewaan')
@@ -35,25 +34,27 @@
             <h2 class="h6 fw-semibold mb-3">Filter Laporan</h2>
 
             <form method="GET">
-                <div class="row g-3">
+                <div class="row g-3 align-items-end">
 
-                    <div class="col-12 col-md-6 col-xl-2">
-                        <label class="form-label small">Dari Tanggal Acara</label>
-                        <input type="date" name="tanggal_mulai"
-                               class="form-control"
+                    <div class="col-12 col-md-6 col-xl">
+                        <label class="form-label small mb-2">Dari Tanggal Acara</label>
+                        <input type="date"
+                               name="tanggal_mulai"
+                               class="tw-input w-100"
                                value="{{ request('tanggal_mulai') }}">
                     </div>
 
-                    <div class="col-12 col-md-6 col-xl-2">
-                        <label class="form-label small">Sampai Tanggal Acara</label>
-                        <input type="date" name="tanggal_selesai"
-                               class="form-control"
+                    <div class="col-12 col-md-6 col-xl">
+                        <label class="form-label small mb-2">Sampai Tanggal Acara</label>
+                        <input type="date"
+                               name="tanggal_selesai"
+                               class="tw-input w-100"
                                value="{{ request('tanggal_selesai') }}">
                     </div>
 
-                    <div class="col-12 col-md-6 col-xl-2">
-                        <label class="form-label small">Status Pesanan</label>
-                        <select name="status_pesanan" class="form-select">
+                    <div class="col-12 col-md-6 col-xl">
+                        <label class="form-label small mb-2">Status Pesanan</label>
+                        <select name="status_pesanan" class="tw-select w-100">
                             <option value="">Semua Status</option>
                             @foreach(($daftarStatusPesanan ?? []) as $status)
                                 <option value="{{ $status }}"
@@ -64,9 +65,9 @@
                         </select>
                     </div>
 
-                    <div class="col-12 col-md-6 col-xl-2">
-                        <label class="form-label small">Status Pembayaran</label>
-                        <select name="status_pembayaran" class="form-select">
+                    <div class="col-12 col-md-6 col-xl">
+                        <label class="form-label small mb-2">Status Pembayaran</label>
+                        <select name="status_pembayaran" class="tw-select w-100">
                             <option value="">Semua Status</option>
                             @foreach(($daftarStatusPembayaran ?? []) as $status)
                                 <option value="{{ $status }}"
@@ -77,24 +78,28 @@
                         </select>
                     </div>
 
-                    <div class="col-12 col-md-6 col-xl-2">
-                        <label class="form-label small">Produk</label>
-                        <select name="produk_id" class="form-select">
+                    <div class="col-12 col-md-6 col-xl">
+                        <label class="form-label small mb-2">Produk</label>
+                        <select name="produk_id" class="tw-select w-100">
                             <option value="">Semua Produk</option>
                             @foreach(($daftarProduk ?? []) as $produk)
                                 <option value="{{ $produk->id_produk }}"
                                     @selected((string) request('produk_id') === (string) $produk->id_produk)>
-                                     {{ $produk->nama_produk }}
+                                    {{ $produk->nama_produk }}
                                 </option>
                             @endforeach
                         </select>
                     </div>
 
-                    <div class="col-12 col-xl-2 d-flex align-items-end gap-2">
-                        <button type="submit" class="btn btn-primary rounded-pill flex-grow-1">
+                    <div class="col-12 col-md-6 col-xl-auto d-flex gap-2">
+                        <button type="submit"
+                                class="btn btn-primary rounded-pill px-4"
+                                style="height: 42px;">
                             Terapkan
                         </button>
-                        <a href="{{ url()->current() }}" class="btn btn-light rounded-pill">
+                        <a href="{{ url()->current() }}"
+                           class="btn btn-light rounded-pill px-3"
+                           style="height: 42px; display: flex; align-items: center;">
                             Reset
                         </a>
                     </div>
