@@ -132,4 +132,169 @@ class PesananController extends Controller
 
         return view('admin.pesanan.index', compact('daftarPesanan', 'daftarBulan'));
     }
+
+    public function show($id)
+    {
+        Carbon::setLocale('id');
+
+        $pesanan = DB::table('pesanan')->where('id_pesanan', $id)->first();
+        if (!$pesanan) {
+            abort(404);
+        }
+
+        // Ambil rincian produk beserta permintaan dekorasinya
+        $items = DB::table('detail_pesanan')
+            ->join('produk', 'detail_pesanan.id_produk', '=', 'produk.id_produk')
+            ->leftJoin('permintaan_dekorasi', 'detail_pesanan.id_detail_pesanan', '=', 'permintaan_dekorasi.id_detail_pesanan')
+            ->where('detail_pesanan.id_pesanan', $id)
+            ->select(
+                'detail_pesanan.*',
+                'produk.nama_produk',
+                'produk.jenis',
+                'permintaan_dekorasi.warna_bunga',
+                'permintaan_dekorasi.warna_kain',
+                'permintaan_dekorasi.catatan_dekorasi'
+            )
+            ->get();
+
+        // Cek status pembayaran terkini dari tabel pembayaran
+        $pembayaranList = DB::table('pembayaran')
+            ->where('id_pesanan', $id)
+            ->orderBy('id_pembayaran', 'asc')
+            ->get();
+
+        $statusPembayaranLabel = 'Belum Dibayar';
+        if ($pesanan->sisa_pembayaran <= 0 || $pembayaranList->where('status_pembayaran', 'Lunas')->isNotEmpty()) {
+            $statusPembayaranLabel = 'Lunas';
+        } elseif ($pembayaranList->where('status_pembayaran', 'DP Terverifikasi')->isNotEmpty()) {
+            $statusPembayaranLabel = 'DP Terverifikasi';
+        } elseif ($pembayaranList->where('status_pembayaran', 'Menunggu Verifikasi')->isNotEmpty()) {
+            $statusPembayaranLabel = 'Menunggu Verifikasi';
+        } elseif ($pembayaranList->where('status_pembayaran', 'Ditolak')->isNotEmpty()) {
+            $statusPembayaranLabel = 'Ditolak';
+        }
+
+        // Ambil riwayat perubahan status
+        $riwayat = DB::table('catatan_status_pesanan')
+            ->leftJoin('pengguna', 'catatan_status_pesanan.id_pengguna', '=', 'pengguna.id_pengguna')
+            ->where('catatan_status_pesanan.id_pesanan', $id)
+            ->select('catatan_status_pesanan.*', 'pengguna.*')
+            ->orderBy('catatan_status_pesanan.waktu_perubahan', 'desc')
+            ->orderBy('catatan_status_pesanan.id_catatan', 'desc')
+            ->get()
+            ->map(function ($log) {
+                $log->nama_pengguna = $log->nama_lengkap ?? $log->nama ?? $log->username ?? ucfirst($log->pelaku);
+                return $log;
+            });
+
+        return view('admin.pesanan.show', compact(
+            'pesanan',
+            'items',
+            'pembayaranList',
+            'statusPembayaranLabel',
+            'riwayat'
+        ));
+    }
+
+    public function catatPelunasan(Request $request, $id)
+    {
+        $pesanan = DB::table('pesanan')->where('id_pesanan', $id)->first();
+        if (!$pesanan) {
+            abort(404);
+        }
+
+        if ($pesanan->sisa_pembayaran <= 0) {
+            return back()->with('error', 'Pesanan ini sudah berstatus lunas.');
+        }
+
+        $nominalPelunasan = $pesanan->sisa_pembayaran;
+        $rawAdminId = auth()->id() ?? session('id_pengguna');
+        $idAdmin = ($rawAdminId && DB::table('pengguna')->where('id_pengguna', $rawAdminId)->exists())
+            ? $rawAdminId
+            : null;
+
+        DB::transaction(function () use ($id, $pesanan, $nominalPelunasan, $idAdmin) {
+            // 1. Catat transaksi pelunasan ke tabel pembayaran
+            DB::table('pembayaran')->insert([
+                'id_pesanan' => $id,
+                'jenis_pembayaran' => 'Pelunasan',
+                'jumlah_pembayaran' => $nominalPelunasan,
+                'tanggal_pembayaran' => now()->toDateString(),
+                'nama_pengirim' => $pesanan->nama_pelanggan,
+                'bukti_pembayaran' => null,
+                'status_pembayaran' => 'Lunas',
+                'tanggal_verifikasi' => now(),
+                'id_pengguna_verifikator' => $idAdmin,
+                'catatan_verifikasi' => 'Pelunasan dicatat oleh Admin saat pengambilan.',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            // 2. Nol-kan sisa pembayaran di tabel pesanan
+            DB::table('pesanan')->where('id_pesanan', $id)->update([
+                'sisa_pembayaran' => 0,
+                'updated_at' => now(),
+            ]);
+
+            // 3. Catat ke riwayat status pesanan
+            DB::table('catatan_status_pesanan')->insert([
+                'id_pesanan' => $id,
+                'status_sebelumnya' => $pesanan->status_pesanan,
+                'status_baru' => $pesanan->status_pesanan,
+                'waktu_perubahan' => now(),
+                'id_pengguna' => $idAdmin,
+                'pelaku' => 'admin',
+                'keterangan' => 'Pelunasan sebesar Rp ' . number_format($nominalPelunasan, 0, ',', '.') . ' dicatat.',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        });
+
+        return back()->with('success', 'Pelunasan berhasil dicatat. Pesanan kini sudah Lunas.');
+    }
+
+    public function ubahStatus(Request $request, $id)
+    {
+        $request->validate([
+            'status_baru' => 'required|in:Menunggu Pengambilan,Sedang Disewa,Menunggu Pemeriksaan,Selesai,Dibatalkan',
+        ]);
+
+        $pesanan = DB::table('pesanan')->where('id_pesanan', $id)->first();
+        if (!$pesanan) {
+            abort(404);
+        }
+
+        $statusBaru = $request->status_baru;
+
+        // Cegah status Sedang Disewa jika belum lunas
+        if ($statusBaru === 'Sedang Disewa' && $pesanan->sisa_pembayaran > 0) {
+            return back()->with('error', 'Pelunasan harus dicatat terlebih dahulu sebelum mengubah status menjadi Sedang Disewa.');
+        }
+
+        $rawAdminId = auth()->id() ?? session('id_pengguna');
+        $idAdmin = ($rawAdminId && DB::table('pengguna')->where('id_pengguna', $rawAdminId)->exists())
+            ? $rawAdminId
+            : null;
+
+        DB::transaction(function () use ($id, $pesanan, $statusBaru, $idAdmin) {
+            DB::table('pesanan')->where('id_pesanan', $id)->update([
+                'status_pesanan' => $statusBaru,
+                'updated_at' => now(),
+            ]);
+
+            DB::table('catatan_status_pesanan')->insert([
+                'id_pesanan' => $id,
+                'status_sebelumnya' => $pesanan->status_pesanan,
+                'status_baru' => $statusBaru,
+                'waktu_perubahan' => now(),
+                'id_pengguna' => $idAdmin,
+                'pelaku' => 'admin',
+                'keterangan' => $statusBaru === 'Dibatalkan' ? 'Pesanan dibatalkan oleh Admin (stok dilepas).' : null,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        });
+
+        return back()->with('success', 'Status pesanan berhasil diperbarui menjadi "' . $statusBaru . '".');
+    }
 }

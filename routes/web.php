@@ -34,11 +34,8 @@ Route::post('/cek-pesanan/keluar', [CekPesananController::class, 'keluar'])->nam
 
 Route::get('/admin', [DashboardController::class, 'index']);
 Route::get('/admin/pesanan', [PesananController::class, 'index']);
+Route::get('/admin/pesanan/{id}', [PesananController::class, 'show'])->name('admin.pesanan.show');
+Route::post('/admin/pesanan/{id}/pelunasan', [PesananController::class, 'catatPelunasan'])->name('admin.pesanan.pelunasan');
+Route::post('/admin/pesanan/{id}/status', [PesananController::class, 'ubahStatus'])->name('admin.pesanan.status');
 
-Route::get('/admin/produk', function () {
-    return view('admin.produk');
-});
 
-Route::get('/admin/booking', function () {
-    return view('admin.booking');
-});
