@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Pelanggan\BookingController;
 use Illuminate\Support\Facades\Route;
 
 // ========================
@@ -14,13 +15,9 @@ Route::get('/katalog', function () {
     return view('pelanggan.katalog');
 });
 
-Route::get('/booking', function () {
-    return view('pelanggan.booking');
-});
-
-Route::get('/konfirmasi', function () {
-    return view('pelanggan.konfirmasi');
-});
+Route::get('/booking', [BookingController::class, 'create'])->name('booking.create');
+Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
+Route::get('/booking/sukses', [BookingController::class, 'sukses'])->name('booking.sukses');
 
 
 // ========================
