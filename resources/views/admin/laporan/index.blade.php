@@ -82,9 +82,9 @@
                         <select name="produk_id" class="form-select">
                             <option value="">Semua Produk</option>
                             @foreach(($daftarProduk ?? []) as $produk)
-                                <option value="{{ $produk->id }}"
-                                    @selected((string) request('produk_id') === (string) $produk->id)>
-                                    {{ $produk->nama_produk ?? $produk->nama ?? 'Produk' }}
+                                <option value="{{ $produk->id_produk }}"
+                                    @selected((string) request('produk_id') === (string) $produk->id_produk)>
+                                     {{ $produk->nama_produk }}
                                 </option>
                             @endforeach
                         </select>

@@ -8,6 +8,8 @@ use App\Http\Controllers\Admin\PesananController;
 use App\Http\Controllers\Admin\PembayaranController;
 use App\Http\Controllers\Admin\ProdukController;
 use App\Http\Controllers\Admin\WarnaController;
+use App\Http\Controllers\Admin\PengembalianController;
+use App\Http\Controllers\Admin\LaporanController;
 
 // ========================
 // HALAMAN PELANGGAN
@@ -50,5 +52,6 @@ Route::put('/admin/produk/{id}', [ProdukController::class, 'update'])->name('adm
 Route::get('/admin/warna', [WarnaController::class, 'index'])->name('admin.warna.index');
 Route::post('/admin/warna', [WarnaController::class, 'store'])->name('admin.warna.store');
 Route::put('/admin/warna/{id}', [WarnaController::class, 'update'])->name('admin.warna.update');
-
-
+Route::post('/admin/laporan', [WarnaController::class, 'store'])->name('admin.laporan.index');
+Route::get('admin/pengembalian', [PengembalianController::class, 'index'])->name('admin.pengembalian.index');
+Route::get('admin/laporan', [LaporanController::class, 'index'])->name('admin.laporan.index');
