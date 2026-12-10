@@ -18,7 +18,7 @@
     </style>
 
     {{-- 3. Ikon Lucide --}}
-    <script src="https://unpkg.com/lucide@latestt"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
     @stack('styles')
 </head>
 <body>
@@ -28,7 +28,7 @@
             <div>
                 <div class="sidebar-brand">
                     <div class="brand-logo">
-                        <i data-lucode="flower-2" size="20"></i>
+                        <i data-lucide="flower-2" size="20"></i>
                     </div>
                     <div>
                         <div class="brand-title">TwinsArt</div>
@@ -38,57 +38,56 @@
 
                 <ul class="sidebar-menu">
                     <li>
-                        <a href="{{ url('/admin') }}" class="sidebar-link {{request()->('admin') ? 'active' : '' }}">
-                            <span class="sidebar=link-left">
+                        <a href="{{ url('/admin') }}" class="sidebar-link {{ request()->is('admin') ? 'active' : '' }}">
+                            <span class="sidebar-link-left">
                                 <i data-lucide="layout-grid" size="17"></i>
                                 <span>Dashboard</span>
                             </span>
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="sidebar-link {{ request()->is('admin/pesanan*') ? 'active' : '' }}">
-                            <span class="sidebar-link left">
+                        <a href="{{ url('/admin/pesanan') }}" class="sidebar-link {{ request()->is('admin/pesanan*') ? 'active' : '' }}">
+                            <span class="sidebar-link-left">
                                 <i data-lucide="file-text" size="17"></i>
                                 <span>Daftar Pesanan</span>
                             </span>
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="sidebar-link {{ request()->is('admin/pembayaran*') ? 'active' : '' }}">
-                            <span class="sidebar-link left">
+                        <a href="{{ url('/admin/pembayaran') }}" class="sidebar-link {{ request()->is('admin/pembayaran*') ? 'active' : '' }}">
+                            <span class="sidebar-link-left">
                                 <i data-lucide="check-circle-2" size="17"></i>
                                 <span>Verifikasi DP</span>
                             </span>
-                            <span class="badge-count">3</span>
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="sidebar-link {{ request()->is('admin/produk*') ? 'active' : '' }}">
-                            <span class="sidebar-link left">
+                        <a href="{{ url('/admin/produk') }}" class="sidebar-link {{ request()->is('admin/produk*') ? 'active' : '' }}">
+                            <span class="sidebar-link-left">
                                 <i data-lucide="package" size="17"></i>
-                                <span>Produk & Stok</span>
+                                <span>Produk &amp; Stok</span>
                             </span>
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="sidebar-link {{ request()->is('admin/pengembalian*') ? 'active' : '' }}">
-                            <span class="sidebar-link left">
+                        <a href="{{ url('/admin/pengembalian') }}" class="sidebar-link {{ request()->is('admin/pengembalian*') ? 'active' : '' }}">
+                            <span class="sidebar-link-left">
                                 <i data-lucide="archive-restore" size="17"></i>
                                 <span>Pengembalian</span>
                             </span>
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="sidebar-link {{ request()->is('admin/laporan*') ? 'active' : '' }}">
-                            <span class="sidebar-link left">
+                        <a href="{{ url('/admin/laporan') }}" class="sidebar-link {{ request()->is('admin/laporan*') ? 'active' : '' }}">
+                            <span class="sidebar-link-left">
                                 <i data-lucide="bar-chart-2" size="17"></i>
                                 <span>Laporan</span>
                             </span>
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="sidebar-link {{ request()->is('admin/pengaturan*') ? 'active' : '' }}">
-                            <span class="sidebar-link left">
+                        <a href="{{ url('/admin/pengaturan') }}" class="sidebar-link {{ request()->is('admin/pengaturan*') ? 'active' : '' }}">
+                            <span class="sidebar-link-left">
                                 <i data-lucide="sliders-horizontal" size="17"></i>
                                 <span>Pengaturan</span>
                             </span>
@@ -101,7 +100,7 @@
                 <div class="admin-name">Admin TwinsArt</div>
                 <div class="admin-username">admin.twinsart</div>
                 <div class="sidebar-footer-actions">
-                    <a href="#">Ganti Passwor</a>
+                    <a href="#">Ganti Password</a>
                     <a href="#" class="d-inline-flex align-items-center gap-1 text-dark">
                         <i data-lucide="log-out" size="14"></i> Keluar
                     </a>

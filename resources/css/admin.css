@@ -249,3 +249,155 @@ body {
     background-color: var(--bg-accent-soft);
     color: var(--text-dark);
 }
+
+.kpi-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 20px 22px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.kpi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.kpi-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.kpi-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.kpi-value {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 4px;
+}
+
+.kpi-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Progress Bar Ringkasan Status */
+.status-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.status-row:last-child {
+    margin-bottom: 0;
+}
+
+.status-name {
+    width: 175px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-dark);
+    flex-shrink: 0;
+}
+
+.status-track {
+    flex: 1;
+    height: 7px;
+    background-color: var(--bg-accent-soft);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.status-fill {
+    height: 100%;
+    border-radius: 999px;
+}
+
+.status-count {
+    width: 65px;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    flex-shrink: 0;
+}
+
+.status-count span {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* Kartu Pengingat H-7 */
+.reminder-card {
+    background-color: var(--primary-soft);
+    border: 1px solid #DFC4C8;
+    border-radius: 20px;
+    padding: 22px;
+}
+
+/* Tabel TwinsArt */
+.table-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.table-card-header {
+    padding: 22px 24px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.tw-table {
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: collapse;
+}
+
+.tw-table thead th {
+    background-color: var(--bg-accent-soft);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 12px 24px;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tw-table tbody td {
+    padding: 16px 24px;
+    border-bottom: 1px solid #EFE6E0;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.tw-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
