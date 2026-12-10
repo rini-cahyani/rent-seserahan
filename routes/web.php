@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Pelanggan\BookingController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\PesananController;
 
 // ========================
 // HALAMAN PELANGGAN
@@ -24,9 +26,8 @@ Route::get('/booking/sukses', [BookingController::class, 'sukses'])->name('booki
 // HALAMAN ADMIN
 // ========================
 
-Route::get('/admin', function () {
-    return view('admin.dashboard.index');
-});
+Route::get('/admin', [DashboardController::class, 'index']);
+Route::get('/admin/pesanan', [PesananController::class, 'index']);
 
 Route::get('/admin/produk', function () {
     return view('admin.produk');
