@@ -1,0 +1,877 @@
+
+/* =====================================
+   1. GLOBAL
+===================================== */
+
+:root {
+    --cream: #faf7f4;
+    --cream-dark: #f2eae5;
+    --pink: #b47d82;
+    --pink-dark: #96636a;
+    --pink-light: #ead5d4;
+    --dark: #443638;
+    --text: #796d6e;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+}
+
+.section-padding {
+    padding: 90px 0;
+}
+
+.section-label {
+    display: inline-block;
+    color: var(--pink);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    color: var(--dark);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 18px;
+}
+
+.section-description {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 2;
+}
+
+
+/* =====================================
+   2. NAVBAR
+===================================== */
+
+.navbar {
+    background: rgba(255, 255, 255, 0.96);
+    padding: 15px 0;
+    box-shadow: 0 3px 18px rgba(70, 45, 45, 0.05);
+    backdrop-filter: blur(12px);
+}
+
+.navbar-brand {
+    font-size: 25px;
+    color: var(--pink) !important;
+    letter-spacing: 0.5px;
+}
+
+.navbar-brand span {
+    color: var(--dark);
+}
+
+.navbar-nav .nav-link {
+    color: var(--dark);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 10px 0;
+    position: relative;
+    transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--pink);
+}
+
+.navbar-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 3px;
+    left: 0;
+    background: var(--pink);
+    transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after {
+    width: 100%;
+}
+
+.navbar-toggler {
+    border: 1px solid var(--pink-light);
+    box-shadow: none !important;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(180, 125, 130, 0.15) !important;
+}
+
+.btn-booking {
+    background: var(--pink);
+    color: var(--white);
+    padding: 11px 22px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.btn-booking:hover {
+    background: var(--pink-dark);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+
+/* =====================================
+   3. BUTTON
+===================================== */
+
+.btn-primary-custom {
+    display: inline-block;
+    background: var(--pink);
+    color: var(--white);
+    border: 1px solid var(--pink);
+    border-radius: 30px;
+    padding: 13px 27px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.btn-primary-custom:hover {
+    background: var(--pink-dark);
+    border-color: var(--pink-dark);
+    color: var(--white);
+    transform: translateY(-3px);
+}
+
+.btn-outline-custom {
+    display: inline-block;
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 30px;
+    padding: 13px 27px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.btn-outline-custom:hover {
+    background: var(--white);
+    color: var(--pink-dark);
+}
+
+
+/* =====================================
+   4. HERO
+===================================== */
+
+.hero-section {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(42, 29, 30, 0.65),
+            rgba(42, 29, 30, 0.15)
+        ),
+        url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1800')
+        center / cover no-repeat;
+}
+
+.min-vh-75 {
+    min-height: 650px;
+}
+
+.hero-content {
+    color: var(--white);
+}
+
+.hero-label {
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: 500;
+}
+
+.hero-content h1 {
+    font-size: 49px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 20px 0;
+    max-width: 650px;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: #f1d5d4;
+}
+
+.hero-content p {
+    max-width: 510px;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 30px;
+    color: #f5eeee;
+}
+
+
+/* =====================================
+   5. ABOUT
+===================================== */
+
+.about-section {
+    background: var(--white);
+}
+
+.about-image {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.about-section .section-description {
+    margin-bottom: 15px;
+}
+
+.text-link {
+    display: inline-block;
+    color: var(--pink);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 12px;
+    transition: 0.3s;
+}
+
+.text-link:hover {
+    color: var(--pink-dark);
+    transform: translateX(4px);
+}
+
+
+/* =====================================
+   6. KATALOG
+===================================== */
+
+.catalog-section {
+    background: var(--cream);
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.product-card {
+    border: 1px solid #eee4df;
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--white);
+    transition: 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(80, 50, 50, 0.09);
+}
+
+.product-card .card-img-top {
+    height: 300px;
+    object-fit: cover;
+}
+
+.product-card .card-body {
+    padding: 25px;
+}
+
+.product-category {
+    color: var(--pink);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.product-card .card-title {
+    color: var(--dark);
+    font-size: 21px;
+    font-weight: 600;
+    margin: 12px 0;
+}
+
+.product-card .card-text {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+
+/* =====================================
+   7. CARA PENYEWAAN
+===================================== */
+
+.process-section {
+    background: var(--cream-dark);
+}
+
+.process-card {
+    background: var(--white);
+    padding: 27px 22px;
+    border-radius: 17px;
+    border: 1px solid #eee4df;
+    transition: 0.3s ease;
+}
+
+.process-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(80, 50, 50, 0.08);
+}
+
+.step-number {
+    display: inline-block;
+    color: var(--pink);
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.process-card h5 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--dark);
+}
+
+.process-card p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--text);
+    margin-bottom: 0;
+}
+
+
+/* =====================================
+   8. INFORMASI PENYEWAAN
+===================================== */
+
+.info-section {
+    background: var(--white);
+}
+
+.info-card {
+    background: var(--cream);
+    padding: 28px;
+    border-radius: 17px;
+    border: 1px solid #eee4df;
+    transition: 0.3s ease;
+}
+
+.info-card:hover {
+    border-color: var(--pink-light);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(80, 50, 50, 0.06);
+}
+
+.info-card i {
+    display: inline-block;
+    color: var(--pink);
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.info-card h5 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.info-card p {
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.9;
+    margin-bottom: 0;
+}
+
+
+/* =====================================
+   10. FOOTER
+===================================== */
+
+.footer {
+    background: var(--dark);
+    color: var(--white);
+    text-align: center;
+    padding: 45px 0 25px;
+}
+
+.footer h4 {
+    color: #eac6c7;
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.footer p {
+    color: #d6c9c9;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.footer-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.15);
+    margin-bottom: 20px;
+}
+
+.footer small {
+    color: #c5b5b5;
+    font-size: 11px;
+}
+
+
+/* =====================================
+   11. RESPONSIVE
+===================================== */
+
+@media (max-width: 991px) {
+
+    .navbar-nav {
+        padding-top: 15px;
+        align-items: stretch !important;
+    }
+
+    .navbar-nav .nav-link {
+        padding: 12px 0;
+    }
+
+    .navbar-nav .nav-link::after {
+        display: none;
+    }
+
+    .btn-booking {
+        display: inline-block;
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    .hero-content h1 {
+        font-size: 42px;
+    }
+
+    .about-image {
+        height: 350px;
+    }
+}
+
+
+@media (max-width: 767px) {
+
+    .section-padding {
+        padding: 65px 0;
+    }
+
+    .section-title {
+        font-size: 26px;
+    }
+
+    .hero-section,
+    .min-vh-75 {
+        min-height: 560px;
+    }
+
+    .hero-section {
+        background-position: center;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-content p {
+        font-size: 12px;
+    }
+
+    .about-image {
+        height: 280px;
+    }
+
+    .product-card .card-img-top {
+        height: 250px;
+    }
+
+    .section-heading {
+        margin-bottom: 32px;
+    }
+
+    .process-card,
+    .info-card {
+        padding: 23px;
+    }
+}
+
+
+@media (max-width: 400px) {
+
+    .hero-content h1 {
+        font-size: 31px;
+    }
+
+    .btn-primary-custom,
+    .btn-outline-custom {
+        padding: 11px 20px;
+        font-size: 11px;
+    }
+}
+
+
+/* =====================================
+   BOOKING - RENTAL INFORMATION
+===================================== */
+
+.booking-info {
+    background: #faf3ef;
+    border: 1px solid #f0e5df;
+    border-radius: 13px;
+    padding: 24px 26px;
+    margin-top: 25px;
+    color: #625454;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.booking-info strong {
+    display: block;
+    color: var(--ink);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.booking-info ul {
+    margin-bottom: 0;
+    padding-left: 20px;
+}
+
+.booking-info li {
+    padding-left: 3px;
+}
+
+/* =====================================
+   BOOKING - SUBMIT BUTTON
+===================================== */
+
+.btn-booking-submit {
+    min-width: 230px;
+    margin-top: 28px;
+    padding: 14px 30px;
+    border-radius: 30px;
+    background: var(--pink);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-booking-submit:hover {
+    background: var(--pink-dark);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(150, 102, 106, 0.15);
+}
+
+
+/* =====================================
+   CEK BOOKING - MENYESUAIKAN FORM BOOKING
+===================================== */
+
+.cek-booking-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: left;
+    box-shadow: none;
+}
+
+.cek-booking-card .cek-booking-icon {
+    margin: 0 auto 18px;
+}
+
+.cek-booking-card h5,
+.cek-booking-description {
+    text-align: center;
+}
+
+.cek-booking-card .form-label {
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.cek-booking-card .form-control {
+    min-height: 68px;
+    padding: 18px 20px;
+    border: 1px solid #e4dfdc;
+    border-radius: 14px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+}
+
+.cek-booking-card .form-control::placeholder {
+    color: #b8afa9;
+}
+
+.cek-booking-card .form-control:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(185, 132, 137, 0.08);
+}
+
+.btn-cek-booking {
+    min-height: 58px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 576px) {
+    .cek-booking-card {
+        padding: 25px 20px;
+    }
+
+    .cek-booking-card .form-control {
+        min-height: 58px;
+        font-size: 13px;
+    }
+}
+
+/* KATEGORI KATALOG */
+.catalog-category {
+    margin-top: 45px;
+}
+
+.catalog-category-heading {
+    margin-bottom: 20px;
+}
+
+.catalog-category-heading h3 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.catalog-category-heading p {
+    color: #777;
+    margin-bottom: 0;
+}
+
+/* GALERI HORIZONTAL */
+.catalog-wrapper {
+    width: 100%;
+    overflow: hidden;
+}
+
+.catalog-track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    padding: 8px 4px 22px;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.catalog-item {
+    flex: 0 0 350px;
+    scroll-snap-align: start;
+}
+
+.catalog-track::-webkit-scrollbar {
+    height: 7px;
+}
+
+.catalog-track::-webkit-scrollbar-thumb {
+    background: #c9b8a5;
+    border-radius: 20px;
+}
+
+.catalog-track::-webkit-scrollbar-track {
+    background: #f1ece6;
+    border-radius: 20px;
+}
+
+@media (max-width: 576px) {
+    .catalog-item {
+        flex: 0 0 85%;
+    }
+
+    .catalog-category-heading h3 {
+        font-size: 21px;
+    }
+}
+
+/* =========================================
+   STYLING KATALOG SLIDER - TWINSART
+   ========================================= */
+
+.catalog-slider-wrapper {
+    position: relative;
+}
+
+.catalog-slider {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding: 0.5rem 0.25rem 1.5rem 0.25rem;
+    -ms-overflow-style: none;  /* IE & Edge */
+    scrollbar-width: none;     /* Firefox */
+}
+
+.catalog-slider::-webkit-scrollbar {
+    display: none;             /* Chrome, Safari, Opera */
+}
+
+.catalog-slide-item {
+    flex: 0 0 calc(33.333% - 1rem); /* 3 kartu sejajar di layar desktop */
+    scroll-snap-align: start;
+    min-width: 280px;
+}
+
+@media (max-width: 991.98px) {
+    .catalog-slide-item {
+        flex: 0 0 calc(50% - 0.75rem); /* 2 kartu sejajar di tablet */
+    }
+}
+
+@media (max-width: 575.98px) {
+    .catalog-slide-item {
+        flex: 0 0 85%; /* 1 kartu penuh + sedikit intipan kartu berikutnya di HP */
+    }
+}
+
+/* Tombol Navigasi Geser */
+.slider-nav-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    color: #2d2926;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.slider-nav-btn:hover {
+    background-color: #b76e79;
+    color: #ffffff;
+    border-color: #b76e79;
+}
+
+/* Kartu Produk */
+.product-card {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    background-color: #ffffff;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08) !important;
+}
+
+.product-card-img {
+    height: 230px;
+    object-fit: cover;
+    width: 100%;
+}
+
+/* =========================================
+   ANIMASI SCROLL & INTERAKSI - TWINSART
+   ========================================= */
+
+/* Keadaan awal sebelum elemen masuk ke layar */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    will-change: opacity, transform;
+}
+
+/* Keadaan setelah elemen terlihat di layar */
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Efek hover halus pada kartu produk & kartu informasi */
+.product-card,
+.info-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.65s ease-out;
+}
+
+.product-card:hover,
+.info-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Tombol Back to Top di pojok kanan bawah */
+.btn-back-to-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background-color: #b76e79;
+    color: #ffffff;
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(183, 110, 121, 0.35);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.btn-back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.btn-back-to-top:hover {
+    background-color: #9e5863;
+    transform: translateY(-3px);
+}
