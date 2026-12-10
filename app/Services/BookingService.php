@@ -387,8 +387,16 @@ class BookingService
     }
 
     // ========================
-    // RINGKASAN BOOKING BERHASIL
+    // PENCARIAN & STATUS PESANAN
     // ========================
+
+    public function cariBookingTerverifikasi(string $kodeBooking, string $nomorWhatsAppNormalized): ?Pesanan
+    {
+        return Pesanan::with(['detailPesanan.produk', 'detailPesanan.permintaanDekorasi'])
+            ->where('kode_booking', strtoupper(trim($kodeBooking)))
+            ->where('nomor_whatsapp', $nomorWhatsAppNormalized)
+            ->first();
+    }
 
     public function cariBookingById(int $idPesanan): ?Pesanan
     {
@@ -507,6 +515,89 @@ class BookingService
             'link_wa_admin' => self::buatLinkWhatsApp((string) $pengaturan['nomor_wa_admin'], $pesanAdmin),
             'link_simpan_wa' => self::buatLinkWhatsApp($pesanan->nomor_whatsapp, $pesanSimpan),
             'url_unggah_bukti' => $urlUnggahBukti,
+            'linimasa' => $this->susunLinimasaStatus(
+                $statusEfektif,
+                $tanggalBooking,
+                $pengambilan,
+                $pengembalian,
+                $daftarPembayaran
+            ),
+        ];
+    }
+
+    private function susunLinimasaStatus(
+        string $statusEfektif,
+        CarbonInterface $tanggalBooking,
+        CarbonInterface $pengambilan,
+        CarbonInterface $pengembalian,
+        Collection $daftarPembayaran
+    ): array {
+        $dpTerbaru = $daftarPembayaran->firstWhere('jenis_pembayaran', 'DP');
+        $waktuUploadDp = $dpTerbaru?->created_at
+            ? self::formatWaktuWib(Carbon::parse($dpTerbaru->created_at, self::ZONA_WAKTU))
+            : 'Menunggu unggah bukti';
+        $waktuVerifikasiDp = $dpTerbaru?->tanggal_verifikasi
+            ? self::formatWaktuWib(Carbon::parse($dpTerbaru->tanggal_verifikasi, self::ZONA_WAKTU))
+            : 'Menunggu verifikasi';
+
+        $tahapAktif = match ($statusEfektif) {
+            self::STATUS_MENUNGGU_DP => 2,
+            self::STATUS_MENUNGGU_VERIFIKASI => 2,
+            self::STATUS_DISETUJUI => 3,
+            self::STATUS_MENUNGGU_PENGAMBILAN => 4,
+            self::STATUS_SEDANG_DISEWA, self::STATUS_MENUNGGU_PEMERIKSAAN => 5,
+            self::STATUS_SELESAI => 6,
+            default => 0,
+        };
+
+        $statusLangkah = static function (int $nomor) use ($tahapAktif): array {
+            if ($tahapAktif === 0) {
+                return $nomor === 1
+                    ? ['state' => 'done', 'badge' => 'Selesai']
+                    : ['state' => 'muted', 'badge' => 'Dihentikan'];
+            }
+
+            if ($nomor < $tahapAktif) {
+                return ['state' => 'done', 'badge' => 'Selesai'];
+            }
+
+            if ($nomor === $tahapAktif) {
+                return ['state' => 'active', 'badge' => 'Aktif Saat Ini'];
+            }
+
+            if ($nomor === $tahapAktif + 1) {
+                return ['state' => 'next', 'badge' => 'Berikutnya'];
+            }
+
+            return ['state' => 'upcoming', 'badge' => 'Terjadwal'];
+        };
+
+        return [
+            array_merge($statusLangkah(1), [
+                'icon' => 'bi-check-circle',
+                'judul' => 'Booking Dibuat',
+                'keterangan' => self::formatWaktuWib($tanggalBooking),
+            ]),
+            array_merge($statusLangkah(2), [
+                'icon' => 'bi-upload',
+                'judul' => 'Bukti DP Diunggah',
+                'keterangan' => $waktuUploadDp,
+            ]),
+            array_merge($statusLangkah(3), [
+                'icon' => 'bi-patch-check',
+                'judul' => 'DP Terverifikasi',
+                'keterangan' => $waktuVerifikasiDp,
+            ]),
+            array_merge($statusLangkah(4), [
+                'icon' => 'bi-box-seam',
+                'judul' => 'Ambil H-1 & Lunas',
+                'keterangan' => 'Maks. '.self::formatTanggalIndonesia($pengambilan),
+            ]),
+            array_merge($statusLangkah(5), [
+                'icon' => 'bi-arrow-return-left',
+                'judul' => 'Kembali Maks. H+2',
+                'keterangan' => 'Maks. '.self::formatTanggalIndonesia($pengembalian),
+            ]),
         ];
     }
 

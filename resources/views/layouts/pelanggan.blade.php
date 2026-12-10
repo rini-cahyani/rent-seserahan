@@ -57,11 +57,11 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url('/') }}#cek-booking">Cek Booking</a>
+                        <a class="nav-link" href="{{ url('/cek-pesanan') }}">Cek Booking</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="btn btn-booking" href="{{ url('/') }}#booking-sekarang">Booking Sekarang</a>
+                        <a class="btn btn-booking" href="{{ url('/booking') }}">Booking Sekarang</a>
                     </li>
 
                 </ul>
