@@ -5,6 +5,7 @@ use App\Http\Controllers\Pelanggan\CekPesananController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PesananController;
+use App\Http\Controllers\Admin\PembayaranController;
 
 // ========================
 // HALAMAN PELANGGAN
@@ -37,5 +38,7 @@ Route::get('/admin/pesanan', [PesananController::class, 'index']);
 Route::get('/admin/pesanan/{id}', [PesananController::class, 'show'])->name('admin.pesanan.show');
 Route::post('/admin/pesanan/{id}/pelunasan', [PesananController::class, 'catatPelunasan'])->name('admin.pesanan.pelunasan');
 Route::post('/admin/pesanan/{id}/status', [PesananController::class, 'ubahStatus'])->name('admin.pesanan.status');
+Route::get('/admin/pembayaran', [PembayaranController::class, 'index'])->name('admin.pembayaran.index');
+Route::post('/admin/pembayaran/{id}/verifikasi', [PembayaranController::class, 'verifikasi'])->name('admin.pembayaran.verifikasi');
 
 
