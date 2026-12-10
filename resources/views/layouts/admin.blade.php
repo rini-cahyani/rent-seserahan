@@ -71,6 +71,14 @@
                         </a>
                     </li>
                     <li>
+                        <a href="{{ url('admin/warna') }}" class="sidebar-link {{ request()->routeIs('admin/warna.*') ? 'active' : '' }}">
+                            <span class="sidebar-link-left">
+                                <i data-lucide="palette" size="18"></i>
+                            <span>Pilihan Warna</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
                         <a href="{{ url('/admin/pengembalian') }}" class="sidebar-link {{ request()->is('admin/pengembalian*') ? 'active' : '' }}">
                             <span class="sidebar-link-left">
                                 <i data-lucide="archive-restore" size="17"></i>
