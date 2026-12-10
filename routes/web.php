@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PesananController;
 use App\Http\Controllers\Admin\PembayaranController;
+use App\Http\Controllers\Admin\ProdukController;
 
 // ========================
 // HALAMAN PELANGGAN
@@ -40,5 +41,10 @@ Route::post('/admin/pesanan/{id}/pelunasan', [PesananController::class, 'catatPe
 Route::post('/admin/pesanan/{id}/status', [PesananController::class, 'ubahStatus'])->name('admin.pesanan.status');
 Route::get('/admin/pembayaran', [PembayaranController::class, 'index'])->name('admin.pembayaran.index');
 Route::post('/admin/pembayaran/{id}/verifikasi', [PembayaranController::class, 'verifikasi'])->name('admin.pembayaran.verifikasi');
+Route::get('/admin/produk', [ProdukController::class, 'index'])->name('admin.produk.index');
+Route::get('/admin/produk/tambah', [ProdukController::class, 'create'])->name('admin.produk.create');
+Route::post('/admin/produk', [ProdukController::class, 'store'])->name('admin.produk.store');
+Route::get('/admin/produk/{id}/ubah', [ProdukController::class, 'edit'])->name('admin.produk.edit');
+Route::put('/admin/produk/{id}', [ProdukController::class, 'update'])->name('admin.produk.update');
 
 

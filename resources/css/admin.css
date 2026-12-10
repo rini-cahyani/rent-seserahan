@@ -31,13 +31,14 @@ body {
     line-height: 1.5;
 }
 
-/* Struktur Utama */
+/* =========================================================
+   1. STRUKTUR LAYOUT & SIDEBAR
+   ========================================================= */
 .admin-wrapper {
     display: flex;
     min-height: 100vh;
 }
 
-/* Sidebar Kiri */
 .sidebar {
     width: 250px;
     background-color: var(--bg-sidebar);
@@ -148,7 +149,6 @@ body {
     border-radius: 999px;
 }
 
-/* Footer Sidebar */
 .sidebar-footer {
     padding: 16px 20px;
     border-top: 1px solid var(--border-color);
@@ -179,14 +179,15 @@ body {
     font-weight: 500;
 }
 
-/* Area Konten Utama */
 .main-content {
     flex: 1;
     margin-left: 250px;
     padding: 28px 36px;
 }
 
-/* Komponen Umum */
+/* =========================================================
+   2. KOMPONEN GLOBAL (HEADER, CARD, TOMBOL, ALERT, BADGE)
+   ========================================================= */
 .page-header {
     display: flex;
     justify-content: space-between;
@@ -219,11 +220,26 @@ body {
     box-shadow: none !important;
 }
 
+/* Kotak panel krem di dalam card (dipakai di Detail Pesanan, Verifikasi DP, Form Produk, dll.) */
+.tw-inset-box,
+.detail-note-box,
+.detail-item-box,
+.pelunasan-box,
+.dp-proof-box,
+.dp-sender-box,
+.dp-summary-box {
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 16px 18px;
+}
+
 .btn-primary-custom {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
-    padding: 9px 18px;
+    padding: 10px 20px;
     border-radius: 999px;
     font-size: 13px;
     font-weight: 600;
@@ -260,9 +276,292 @@ body {
 
 .btn-outline-custom:hover {
     background-color: var(--bg-accent-soft);
-    color: var(--text-dark);
+    border-color: var(--primary);
+    color: var(--primary);
 }
 
+.btn-danger-outline,
+.btn-dp-reject {
+    width: 100%;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid #E57373;
+    background-color: #FFFFFF;
+    color: var(--danger-text);
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-danger-outline:hover,
+.btn-dp-reject:hover {
+    background-color: var(--danger-bg);
+}
+
+.tw-alert {
+    padding: 13px 18px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    font-size: 13.5px;
+}
+
+.tw-alert-success {
+    background-color: var(--success-bg);
+    color: var(--success-text);
+    border: 1px solid #C6E2CE;
+}
+
+.tw-alert-danger {
+    background-color: var(--danger-bg);
+    color: var(--danger-text);
+    border: 1px solid #F5C2C2;
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-success {
+    background-color: var(--success-bg);
+    color: var(--success-text);
+}
+
+.status-warning {
+    background-color: var(--warning-bg);
+    color: var(--warning-text);
+}
+
+.status-danger {
+    background-color: var(--danger-bg);
+    color: var(--danger-text);
+}
+
+.status-primary {
+    background-color: var(--primary-soft);
+    color: var(--primary);
+}
+
+.status-neutral {
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+}
+
+/* =========================================================
+   3. FORMULIR, FILTER BAR, TAB & TABEL GLOBAL
+   ========================================================= */
+.tw-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+}
+
+.tw-input,
+.tw-select {
+    height: 42px;
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    font-size: 13.5px;
+    padding: 0 14px;
+    outline: none;
+    max-width: 100%;
+    transition: 0.2s;
+}
+
+.tw-textarea,
+.dp-textarea {
+    width: 100%;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 14px !important;
+    background-color: var(--bg-main) !important;
+    color: var(--text-dark) !important;
+    font-size: 13.5px !important;
+    padding: 12px 14px !important;
+    outline: none;
+    resize: vertical;
+    transition: 0.2s;
+}
+
+.tw-input:focus,
+.tw-select:focus,
+.tw-textarea:focus,
+.dp-textarea:focus {
+    border-color: var(--primary) !important;
+    background-color: #FFFFFF !important;
+    box-shadow: 0 0 0 3px rgba(109, 67, 73, 0.12) !important;
+}
+
+.filter-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+}
+
+.filter-card form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-input-wrap {
+    position: relative;
+    flex: 1 1 240px;
+    min-width: 200px;
+}
+
+.search-input-wrap svg,
+.search-input-wrap i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.search-input-wrap .tw-input {
+    width: 100%;
+    padding-left: 38px;
+}
+
+.status-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.status-tab {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-dark);
+    transition: 0.2s;
+}
+
+.status-tab:hover {
+    background-color: var(--bg-accent-soft);
+    color: var(--primary);
+}
+
+.status-tab.active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.table-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.table-card-header {
+    padding: 22px 24px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.tw-table {
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: collapse;
+}
+
+.tw-table thead th {
+    background-color: var(--bg-accent-soft);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 12px 24px;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tw-table tbody td {
+    padding: 16px 24px;
+    border-bottom: 1px solid #EFE6E0;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.tw-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-card-footer {
+    padding: 14px 24px;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-main);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.tw-pagination {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tw-page-btn {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-dark);
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tw-page-btn.active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+}
+
+/* =========================================================
+   4. KHUSUS DASHBOARD
+   ========================================================= */
 .kpi-card {
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
@@ -308,7 +607,6 @@ body {
     color: var(--text-muted);
 }
 
-/* Progress Bar Ringkasan Status */
 .status-row {
     display: flex;
     align-items: center;
@@ -356,7 +654,6 @@ body {
     font-weight: 400;
 }
 
-/* Kartu Pengingat H-7 */
 .reminder-card {
     background-color: var(--primary-soft);
     border: 1px solid #DFC4C8;
@@ -364,189 +661,9 @@ body {
     padding: 22px;
 }
 
-/* Tabel TwinsArt */
-.table-card {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.table-card-header {
-    padding: 22px 24px 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-}
-
-.tw-table {
-    width: 100%;
-    margin-bottom: 0;
-    border-collapse: collapse;
-}
-
-.tw-table thead th {
-    background-color: var(--bg-accent-soft);
-    color: var(--text-muted);
-    font-size: 12px;
-    font-weight: 500;
-    padding: 12px 24px;
-    border-top: 1px solid var(--border-color);
-    border-bottom: 1px solid var(--border-color);
-}
-
-.tw-table tbody td {
-    padding: 16px 24px;
-    border-bottom: 1px solid #EFE6E0;
-    font-size: 13px;
-    vertical-align: middle;
-}
-
-.tw-table tbody tr:last-child td {
-    border-bottom: none;
-}
-
-.status-pill {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-/* FILTER BAR, TAB STATUS & PAGINATION */
-.filter-card {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    padding: 16px 20px;
-    margin-bottom: 18px;
-}
-
-.filter-card form {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-}
-
-.search-input-wrap {
-    position: relative;
-    flex: 1 1 240px;
-    min-width: 200px;
-}
-
-.search-input-wrap svg,
-.search-input-wrap i {
-    position: absolute;
-    left: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 16px;
-    height: 16px;
-    color: var(--text-muted);
-    pointer-events: none;
-}
-
-.tw-input,
-.tw-select {
-    height: 40px;
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    background-color: var(--bg-main);
-    color: var(--text-dark);
-    font-size: 13px;
-    padding: 0 14px;
-    outline: none;
-    max-width: 100%;
-}
-
-.search-input-wrap .tw-input {
-    width: 100%;
-    padding-left: 38px;
-}
-
-.tw-input:focus,
-.tw-select:focus {
-    border-color: var(--primary);
-    background-color: #FFFFFF;
-}
-
-.status-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 18px;
-}
-
-.status-tab {
-    display: inline-flex;
-    align-items: center;
-    padding: 7px 16px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 500;
-    text-decoration: none;
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-color);
-    color: var(--text-dark);
-    transition: 0.2s;
-}
-
-.status-tab:hover {
-    background-color: var(--bg-accent-soft);
-    color: var(--primary);
-}
-
-.status-tab.active {
-    background-color: var(--primary);
-    border-color: var(--primary);
-    color: #FFFFFF;
-    font-weight: 600;
-}
-
-.table-card-footer {
-    padding: 14px 24px;
-    border-top: 1px solid var(--border-color);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    font-size: 12px;
-    color: var(--text-muted);
-}
-
-.tw-pagination {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.tw-page-btn {
-    min-width: 32px;
-    height: 32px;
-    padding: 0 10px;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-    background-color: var(--bg-card);
-    color: var(--text-dark);
-    font-size: 12px;
-    font-weight: 500;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.tw-page-btn.active {
-    background-color: var(--primary);
-    border-color: var(--primary);
-    color: #FFFFFF;
-}
-
-/* HALAMAN DETAIL PESANAN */
+/* =========================================================
+   5. KHUSUS DETAIL PESANAN
+   ========================================================= */
 .btn-back-circle {
     width: 38px;
     height: 38px;
@@ -612,15 +729,6 @@ body {
     color: var(--text-dark);
 }
 
-.detail-note-box,
-.detail-item-box,
-.pelunasan-box {
-    background-color: var(--bg-main);
-    border: 1px solid var(--border-color);
-    border-radius: 14px;
-    padding: 14px 16px;
-}
-
 .history-row {
     display: flex;
     justify-content: space-between;
@@ -662,25 +770,9 @@ body {
     cursor: not-allowed;
 }
 
-.btn-danger-outline {
-    width: 100%;
-    padding: 10px 16px;
-    border-radius: 999px;
-    border: 1px solid #E57373;
-    background-color: #FFFFFF;
-    color: var(--danger-text);
-    font-size: 13px;
-    font-weight: 600;
-    text-align: center;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.btn-danger-outline:hover {
-    background-color: var(--danger-bg);
-}
-
-/* HALAMAN VERIFIKASI DP */
+/* =========================================================
+   6. KHUSUS VERIFIKASI DP
+   ========================================================= */
 .dp-queue-list {
     display: flex;
     flex-wrap: wrap;
@@ -729,13 +821,6 @@ body {
     color: rgba(255, 255, 255, 0.85);
 }
 
-.dp-proof-box {
-    background-color: var(--bg-main);
-    border: 1px solid var(--border-color);
-    border-radius: 18px;
-    padding: 16px;
-}
-
 .dp-proof-img {
     width: 100%;
     max-height: 360px;
@@ -746,35 +831,9 @@ body {
 }
 
 .dp-sender-box {
-    background-color: var(--bg-main);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 14px 18px;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
-}
-
-.dp-summary-box {
-    background-color: var(--bg-main);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 16px 18px;
-}
-
-.dp-textarea {
-    background-color: var(--bg-main) !important;
-    border: 1px solid var(--border-color) !important;
-    border-radius: 14px !important;
-    padding: 12px 14px !important;
-    font-size: 13px !important;
-    color: var(--text-dark) !important;
-    resize: vertical;
-}
-
-.dp-textarea:focus {
-    box-shadow: 0 0 0 3px rgba(109, 46, 54, 0.12) !important;
-    border-color: var(--primary) !important;
 }
 
 .btn-dp-approve {
@@ -821,23 +880,42 @@ body {
     color: var(--primary);
 }
 
-.btn-dp-reject {
-    width: 100%;
-    padding: 10px 14px;
-    border-radius: 999px;
-    border: 1px solid #E57373;
-    background-color: #FFFFFF;
-    color: var(--danger-text);
-    font-size: 13px;
-    font-weight: 600;
-    display: inline-flex;
+/* =========================================================
+   7. KHUSUS PRODUK & STOK
+   ========================================================= */
+.prod-thumb {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    border-radius: 14px;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    cursor: pointer;
-    transition: 0.2s;
+    overflow: hidden;
 }
 
-.btn-dp-reject:hover {
-    background-color: var(--danger-bg);
+.prod-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.prod-photo-preview {
+    width: 100%;
+    height: 195px;
+    border-radius: 16px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.prod-photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
