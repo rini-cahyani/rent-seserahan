@@ -187,7 +187,7 @@ class PesananController extends Controller
                 return $log;
             });
 
-        return view('admin.pesanan.show', compact(
+        return view('admin.pesanan.detail', compact(
             'pesanan',
             'items',
             'pembayaranList',
