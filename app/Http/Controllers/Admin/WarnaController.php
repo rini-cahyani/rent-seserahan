@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
@@ -147,5 +149,55 @@ class WarnaController extends Controller
 
         return redirect()->route('admin.warna.index')
             ->with('success', 'Perubahan warna "' . trim($validated['nama_warna']) . '" berhasil disimpan.');
+    }
+
+    public function destroy($id)
+    {
+        $warna = DB::table('opsi_warna')->where('id_warna', $id)->first();
+        if (!$warna) {
+            abort(404);
+        }
+
+        $pernahDipakai = false;
+        if (Schema::hasTable('detail_pesanan')) {
+            $hasIdBunga = Schema::hasColumn('detail_pesanan', 'id_warna_bunga');
+            $hasIdKain = Schema::hasColumn('detail_pesanan', 'id_warna_kain');
+            $hasNamaBunga = Schema::hasColumn('detail_pesanan', 'warna_bunga');
+            $hasNamaKain = Schema::hasColumn('detail_pesanan', 'warna_kain');
+
+            if ($hasIdBunga || $hasIdKain || $hasNamaBunga || $hasNamaKain) {
+                $pernahDipakai = DB::table('detail_pesanan')
+                    ->where(function ($q) use ($id, $warna, $hasIdBunga, $hasIdKain, $hasNamaBunga, $hasNamaKain) {
+                        if ($hasIdBunga) {
+                            $q->orWhere('id_warna_bunga', $id);
+                        }
+                        if ($hasIdKain) {
+                            $q->orWhere('id_warna_kain', $id);
+                        }
+                        if ($hasNamaBunga) {
+                            $q->orWhere('warna_bunga', $id)->orWhere('warna_bunga', $warna->nama_warna);
+                        }
+                        if ($hasNamaKain) {
+                            $q->orWhere('warna_kain', $id)->orWhere('warna_kain', $warna->nama_warna);
+                        }
+                    })
+                    ->exists();
+            }
+        }
+
+        if ($pernahDipakai) {
+            return redirect()->route('admin.warna.index')
+                ->withErrors(['hapus' => 'Warna "' . $warna->nama_warna . '" tidak dapat dihapus karena sudah pernah digunakan dalam pesanan. Silakan ubah statusnya menjadi Nonaktif.']);
+        }
+
+        try {
+            DB::table('opsi_warna')->where('id_warna', $id)->delete();
+        } catch (QueryException $e) {
+            return redirect()->route('admin.warna.index')
+                ->withErrors(['hapus' => 'Warna "' . $warna->nama_warna . '" tidak dapat dihapus karena masih terhubung dengan data pesanan. Silakan ubah statusnya menjadi Nonaktif.']);
+        }
+
+        return redirect()->route('admin.warna.index')
+            ->with('success', 'Opsi warna "' . $warna->nama_warna . '" berhasil dihapus.');
     }
 }

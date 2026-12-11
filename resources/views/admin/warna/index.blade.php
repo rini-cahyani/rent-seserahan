@@ -126,10 +126,10 @@
                 <table class="tw-table">
                     <thead>
                         <tr>
-                            <th style="width: 42%;">Nama Warna</th>
+                            <th style="width: 40%;">Nama Warna</th>
                             <th style="width: 26%;">Kategori Opsi</th>
                             <th style="width: 18%;">Status</th>
-                            <th style="width: 14%; text-align: right;">Aksi</th>
+                            <th style="width: 16%; text-align: right;">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -157,10 +157,25 @@
                                     @endif
                                 </td>
                                 <td style="text-align: right;">
-                                    <a href="{{ route('admin.warna.index', ['q' => $search, 'jenis' => $jenis, 'status' => $status, 'edit' => $item->id_warna]) }}"
-                                       style="font-weight: 700; font-size: 13px; color: var(--primary); text-decoration: none;">
-                                        Ubah
-                                    </a>
+                                    <div class="d-inline-flex align-items-center justify-content-end gap-3">
+                                        <a href="{{ route('admin.warna.index', ['q' => $search, 'jenis' => $jenis, 'status' => $status, 'edit' => $item->id_warna]) }}"
+                                           style="font-weight: 700; font-size: 13px; color: var(--primary); text-decoration: none;">
+                                            Ubah
+                                        </a>
+
+                                        <form action="{{ route('admin.warna.destroy', $item->id_warna) }}"
+                                              method="POST"
+                                              class="d-inline m-0"
+                                              onsubmit="return confirm('Yakin ingin menghapus warna {{ addslashes($item->nama_warna) }}?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit"
+                                                    title="Hapus Warna"
+                                                    style="background: none; border: none; padding: 0; color: #b94a48; cursor: pointer; display: inline-flex; align-items: center;">
+                                                <i data-lucide="trash-2" size="16"></i>
+                                            </button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @empty

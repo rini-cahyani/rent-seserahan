@@ -164,6 +164,31 @@ class ProdukController extends Controller
             ->with('success', 'Perubahan pada "' . $validated['nama_produk'] . '" berhasil disimpan.');
     }
 
+    public function destroy($id)
+    {
+        $produk = DB::table('produk')->where('id_produk', $id)->first();
+        if (!$produk) {
+            abort(404);
+        }
+
+        // Cegah hapus permanen jika produk sudah pernah masuk pesanan pelanggan
+        $pernahDipesan = DB::table('detail_pesanan')->where('id_produk', $id)->exists();
+        if ($pernahDipesan) {
+            return redirect()->route('admin.produk.index')
+                ->withErrors(['hapus' => 'Produk "' . $produk->nama_produk . '" tidak dapat dihapus karena sudah memiliki riwayat pesanan. Silakan ubah statusnya menjadi Nonaktif.']);
+        }
+
+        // Hapus file foto dari storage/app/public jika ada
+        if (!empty($produk->foto_produk) && Storage::disk('public')->exists($produk->foto_produk)) {
+            Storage::disk('public')->delete($produk->foto_produk);
+        }
+
+        DB::table('produk')->where('id_produk', $id)->delete();
+
+        return redirect()->route('admin.produk.index')
+            ->with('success', 'Produk "' . $produk->nama_produk . '" berhasil dihapus.');
+    }
+
     private function hitungAlokasiTerbesar($idProduk): int
     {
         $maxAlokasi = DB::table('detail_pesanan')
