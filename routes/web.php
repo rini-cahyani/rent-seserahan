@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\WarnaController;
 use App\Http\Controllers\Admin\PengembalianController;
 use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\PengaturanController;
 
 // ========================
 // HALAMAN PELANGGAN
@@ -87,6 +88,9 @@ Route::middleware('auth')->prefix('admin')->group(function () {
 
     // Laporan
     Route::get('/laporan', [LaporanController::class, 'index'])->name('admin.laporan.index');
+
+    // Pengaturan
+    Route::get('/pengaturan', [PengaturanController::class, 'index'])->name('admin.pengaturan.index');
 
 });
 
