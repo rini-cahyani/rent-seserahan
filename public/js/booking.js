@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', function () {
     initCopyButtons();
     initBookingForm();
+    initPaymentUpload();
 });
 
 function initCopyButtons() {
@@ -358,14 +359,200 @@ function initBookingForm() {
         radio.addEventListener('change', syncMetodePengambilan);
     });
 
-    // Prevent double submit
-    form.addEventListener('submit', function () {
+    // Popup konfirmasi booking + prevent double submit
+    const confirmModal = document.getElementById('bookingConfirmModal');
+    const btnCloseConfirm = document.getElementById('btnCloseConfirmModal');
+    const btnCancelConfirm = document.getElementById('btnCancelConfirmModal');
+    const btnConfirmBooking = document.getElementById('btnConfirmBooking');
+    let isBookingConfirmed = false;
+
+    function openConfirmModal() {
+        if (!confirmModal) return;
+        confirmModal.classList.add('is-open');
+        confirmModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        if (btnConfirmBooking) {
+            btnConfirmBooking.focus();
+        }
+    }
+
+    function closeConfirmModal() {
+        if (!confirmModal) return;
+        confirmModal.classList.remove('is-open');
+        confirmModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    function setSubmittingState() {
         if (submitBtn) {
             submitBtn.disabled = true;
             submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Mengirim Booking...';
         }
+        if (btnConfirmBooking) {
+            btnConfirmBooking.disabled = true;
+            btnConfirmBooking.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Memproses...';
+        }
+        if (btnCancelConfirm) {
+            btnCancelConfirm.disabled = true;
+        }
+    }
+
+    if (confirmModal) {
+        if (btnCloseConfirm) {
+            btnCloseConfirm.addEventListener('click', closeConfirmModal);
+        }
+        if (btnCancelConfirm) {
+            btnCancelConfirm.addEventListener('click', closeConfirmModal);
+        }
+        confirmModal.addEventListener('click', function (event) {
+            if (event.target === confirmModal && !isBookingConfirmed) {
+                closeConfirmModal();
+            }
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && confirmModal.classList.contains('is-open') && !isBookingConfirmed) {
+                closeConfirmModal();
+            }
+        });
+        if (btnConfirmBooking) {
+            btnConfirmBooking.addEventListener('click', function () {
+                if (isBookingConfirmed) return;
+                isBookingConfirmed = true;
+                setSubmittingState();
+                form.submit();
+            });
+        }
+    }
+
+    form.addEventListener('submit', function (event) {
+        if (confirmModal && !isBookingConfirmed) {
+            event.preventDefault();
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            openConfirmModal();
+            return;
+        }
+        setSubmittingState();
     });
 
     syncMetodePengambilan();
     updateAll();
+}
+
+function initPaymentUpload() {
+    const form = document.getElementById('paymentUploadForm');
+    const dropzone = document.getElementById('uploadDropzone');
+    const fileInput = document.getElementById('bukti_pembayaran');
+    const previewBox = document.getElementById('uploadFilePreview');
+    const fileNameEl = document.getElementById('uploadFileName');
+    const fileSizeEl = document.getElementById('uploadFileSize');
+    const removeBtn = document.getElementById('btnRemoveFile');
+    const errorEl = document.getElementById('uploadClientError');
+    const submitBtn = document.getElementById('btnSubmitPayment');
+
+    if (!form || !dropzone || !fileInput) return;
+
+    const MAX_SIZE_BYTES = 2 * 1024 * 1024;
+    const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'application/pdf'];
+    const ALLOWED_EXTS = ['jpg', 'jpeg', 'png', 'pdf'];
+
+    function formatSize(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function showError(message) {
+        if (!errorEl) return;
+        if (message) {
+            errorEl.textContent = message;
+            errorEl.classList.remove('d-none');
+            dropzone.classList.add('is-invalid');
+        } else {
+            errorEl.textContent = '';
+            errorEl.classList.add('d-none');
+            dropzone.classList.remove('is-invalid');
+        }
+    }
+
+    function clearSelection() {
+        fileInput.value = '';
+        if (previewBox) previewBox.classList.add('d-none');
+    }
+
+    function handleFile(file) {
+        showError('');
+
+        if (!file) {
+            clearSelection();
+            return;
+        }
+
+        const ext = (file.name.split('.').pop() || '').toLowerCase();
+        const typeOk = ALLOWED_TYPES.includes(file.type) || ALLOWED_EXTS.includes(ext);
+
+        if (!typeOk) {
+            clearSelection();
+            showError('Format berkas tidak didukung. Gunakan JPG, PNG, atau PDF.');
+            return;
+        }
+
+        if (file.size > MAX_SIZE_BYTES) {
+            clearSelection();
+            showError('Ukuran berkas melebihi 2 MB. Silakan kompres atau pilih berkas lain.');
+            return;
+        }
+
+        if (fileNameEl) fileNameEl.textContent = file.name;
+        if (fileSizeEl) fileSizeEl.textContent = formatSize(file.size) + ' · Siap diunggah';
+        if (previewBox) previewBox.classList.remove('d-none');
+    }
+
+    fileInput.addEventListener('change', function () {
+        handleFile(fileInput.files && fileInput.files[0] ? fileInput.files[0] : null);
+    });
+
+    ['dragenter', 'dragover'].forEach(function (eventName) {
+        dropzone.addEventListener(eventName, function (event) {
+            event.preventDefault();
+            dropzone.classList.add('is-dragover');
+        });
+    });
+
+    ['dragleave', 'drop'].forEach(function (eventName) {
+        dropzone.addEventListener(eventName, function (event) {
+            event.preventDefault();
+            dropzone.classList.remove('is-dragover');
+        });
+    });
+
+    dropzone.addEventListener('drop', function (event) {
+        const files = event.dataTransfer && event.dataTransfer.files;
+        if (!files || !files.length) return;
+
+        try {
+            const dt = new DataTransfer();
+            dt.items.add(files[0]);
+            fileInput.files = dt.files;
+        } catch (e) {
+            // Browser lama tanpa DataTransfer constructor
+        }
+        handleFile(files[0]);
+    });
+
+    if (removeBtn) {
+        removeBtn.addEventListener('click', function () {
+            clearSelection();
+            showError('');
+        });
+    }
+
+    form.addEventListener('submit', function () {
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Mengunggah Bukti...';
+        }
+    });
 }

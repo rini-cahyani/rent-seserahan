@@ -1097,3 +1097,427 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* =====================================
+   POPUP KONFIRMASI BOOKING
+===================================== */
+.booking-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1080;
+    background: rgba(68, 54, 56, 0.48);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.booking-modal-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.booking-modal-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    background: var(--white);
+    border: 1px solid #eadfd9;
+    border-radius: 22px;
+    padding: 32px 28px 26px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    box-shadow: 0 22px 54px rgba(68, 54, 56, 0.18);
+    transform: translateY(10px) scale(0.97);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.booking-modal-overlay.is-open .booking-modal-dialog {
+    transform: translateY(0) scale(1);
+}
+
+.booking-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #eee3dd;
+    background: var(--cream);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.booking-modal-close:hover {
+    background: var(--cream-dark);
+    border-color: var(--pink-light);
+    color: var(--dark);
+}
+
+.booking-modal-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1px solid var(--pink-light);
+    color: var(--pink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(180, 125, 130, 0.14);
+}
+
+.booking-modal-eyebrow {
+    display: block;
+    color: var(--pink);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.booking-modal-title {
+    color: var(--dark);
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.booking-modal-message {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.75;
+    margin-bottom: 24px;
+}
+
+.booking-modal-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-modal-cancel,
+.btn-modal-confirm {
+    flex: 1;
+    border-radius: 30px;
+    padding: 11px 18px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-modal-cancel {
+    background: var(--cream);
+    color: var(--dark);
+    border: 1px solid #e4d8d2;
+}
+
+.btn-modal-cancel:hover {
+    background: var(--cream-dark);
+    border-color: #d8c6be;
+}
+
+.btn-modal-confirm {
+    background: var(--pink);
+    color: var(--white);
+    border: 1px solid transparent;
+}
+
+.btn-modal-confirm:hover {
+    background: var(--pink-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(150, 99, 106, 0.24);
+}
+
+.btn-modal-confirm:disabled,
+.btn-modal-cancel:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+@media (max-width: 440px) {
+    .booking-modal-dialog {
+        padding: 28px 20px 22px;
+    }
+
+    .booking-modal-actions {
+        flex-direction: column-reverse;
+    }
+}
+
+/* =====================================
+   HALAMAN UNGGAH & STATUS PEMBAYARAN DP
+===================================== */
+.payment-card-sub {
+    color: var(--text);
+    font-size: 12.5px;
+    line-height: 1.65;
+}
+
+.upload-dropzone {
+    position: relative;
+    border: 1.5px dashed #d8c4bd;
+    border-radius: 16px;
+    background: var(--cream);
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone.is-dragover {
+    border-color: var(--pink);
+    background: #fdf7f6;
+    box-shadow: 0 0 0 3px rgba(180, 125, 130, 0.12);
+}
+
+.upload-dropzone.is-invalid {
+    border-color: #dc3545;
+}
+
+.upload-file-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.upload-dropzone-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 1px solid #eadfd9;
+    color: var(--pink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.upload-dropzone-title {
+    color: var(--dark);
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.upload-dropzone-hint {
+    color: var(--text);
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+.btn-choose-file {
+    display: inline-block;
+    padding: 7px 18px;
+    border-radius: 24px;
+    background: var(--white);
+    border: 1px solid #dfd0ca;
+    color: var(--dark);
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+.upload-file-preview {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fcfaf8;
+    border: 1px solid #e6d9d3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.upload-file-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.upload-file-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #eef7f1;
+    color: #2f7d4f;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.upload-file-meta {
+    min-width: 0;
+}
+
+.upload-file-name {
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.upload-file-size {
+    color: #2f7d4f;
+    font-size: 11.5px;
+}
+
+.btn-remove-file {
+    background: transparent;
+    border: 1px solid #eadfd9;
+    color: var(--text);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.btn-remove-file:hover {
+    background: #fff1f1;
+    border-color: #f0c2c2;
+    color: #b53a3a;
+}
+
+.upload-client-error {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #b53a3a;
+}
+
+.payment-info-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #f8eeee;
+    border: 1px solid #ebd7d7;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    font-size: 12px;
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+.payment-info-banner i {
+    color: var(--pink-dark);
+    font-size: 15px;
+    margin-top: 1px;
+    flex-shrink: 0;
+}
+
+.payment-dp-amount {
+    color: var(--pink-dark);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 16px;
+}
+
+.payment-summary-list {
+    border-top: 1px solid #f1e8e3;
+    padding-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.payment-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text);
+}
+
+.payment-summary-row strong {
+    color: var(--dark);
+    font-weight: 600;
+    text-align: right;
+}
+
+.payment-bank-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--cream);
+    border: 1px solid #ece0da;
+}
+
+.payment-bank-label {
+    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 500;
+}
+
+.payment-bank-number {
+    color: var(--pink-dark);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.payment-bank-owner {
+    color: var(--text);
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.btn-copy-mini {
+    background: var(--white);
+    border: 1px solid #e4d8d2;
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--dark);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-copy-mini:hover {
+    border-color: var(--pink);
+    color: var(--pink-dark);
+}
+
+.payment-status-icon.is-warning {
+    background: #fff7e6;
+    color: #b7791f;
+}
+
+.payment-status-icon.is-danger {
+    background: #fff1f1;
+    color: #b53a3a;
+}

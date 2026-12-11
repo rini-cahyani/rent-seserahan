@@ -76,7 +76,7 @@
         <form id="bookingForm" action="{{ route('booking.store') }}" method="POST" novalidate>
             @csrf
 
-            <div class="row g-4 align-items-start">
+            <div class="row g-4">
                 {{-- KOLOM KIRI: FORM 3 BAGIAN --}}
                 <div class="col-lg-8">
 
@@ -484,6 +484,9 @@
         </form>
     </div>
 </section>
+
+{{-- POPUP KONFIRMASI BOOKING --}}
+@include('pelanggan.booking.konfirmasi')
 
 {{-- TEMPLATE UNTUK TAMBAH BARIS ITEM DINAMIS --}}
 <template id="bookingItemTemplate">

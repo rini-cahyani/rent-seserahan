@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Pelanggan\BerandaController;
 use App\Http\Controllers\Pelanggan\BookingController;
 use App\Http\Controllers\Pelanggan\CekPesananController;
+use App\Http\Controllers\Pelanggan\PembayaranController as PelangganPembayaranController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PesananController;
@@ -15,9 +17,7 @@ use App\Http\Controllers\Admin\LaporanController;
 // HALAMAN PELANGGAN
 // ========================
 
-Route::get('/', function () {
-    return view('pelanggan.beranda');
-});
+Route::get('/', [BerandaController::class, 'index'])->name('beranda');
 
 Route::get('/katalog', function () {
     return view('pelanggan.katalog');
@@ -31,6 +31,10 @@ Route::get('/cek-pesanan', [CekPesananController::class, 'index'])->name('cek-pe
 Route::post('/cek-pesanan', [CekPesananController::class, 'verify'])->name('cek-pesanan.verify');
 Route::get('/cek-pesanan/detail', [CekPesananController::class, 'detail'])->name('cek-pesanan.detail');
 Route::post('/cek-pesanan/keluar', [CekPesananController::class, 'keluar'])->name('cek-pesanan.keluar');
+
+Route::get('/pembayaran', [PelangganPembayaranController::class, 'create'])->name('pembayaran.create');
+Route::post('/pembayaran', [PelangganPembayaranController::class, 'store'])->name('pembayaran.store');
+Route::get('/pembayaran/status', [PelangganPembayaranController::class, 'status'])->name('pembayaran.status');
 
 
 // ========================

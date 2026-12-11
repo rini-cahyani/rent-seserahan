@@ -20,7 +20,7 @@ use Throwable;
 
 class BookingService
 {
-    private const ZONA_WAKTU = 'Asia/Jakarta';
+    public const ZONA_WAKTU = 'Asia/Jakarta';
     private const KODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
     public const STATUS_MENUNGGU_DP = 'Menunggu Pembayaran DP';
