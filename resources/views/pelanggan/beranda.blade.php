@@ -9,94 +9,57 @@
 @section('content')
 
 @php
-    // Data statis (contoh) untuk 2 jenis seserahan, masing-masing 6 item
     $katalogJenis1 = [
         [
-            'id' => 101,
-            'nama' => 'Royal Gold Akrilik (6 Box)',
-            'harga' => 350000,
-            'isi' => '6 Box Akrilik Full + Alas Bludru Cream + Bunga Artificial',
-            'gambar' => 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=600'
+            'banner' => 'Hidden Box',
+            'gambar' => asset('image/HiddenBox_1.jpeg')
         ],
         [
-            'id' => 102,
-            'nama' => 'Crystal Clear Akrilik (5 Box)',
-            'harga' => 300000,
-            'isi' => '5 Box Akrilik Bening + Tray Putih + Pita Satin',
-            'gambar' => 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600'
+            'banner' => 'Hidden Box',
+            'gambar' => asset('image/HiddenBox_2.jpeg')
         ],
         [
-            'id' => 103,
-            'nama' => 'Blush Rose Akrilik (6 Box)',
-            'harga' => 365000,
-            'isi' => '6 Box Akrilik + Rangkaian Bunga Nuansa Dusty Pink',
-            'gambar' => 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=600'
+            'banner' => 'Hidden Box',
+            'gambar' => asset('image/HiddenBox_3.jpeg')
         ],
         [
-            'id' => 104,
-            'nama' => 'Sage Elegance Akrilik (7 Box)',
-            'harga' => 410000,
-            'isi' => '7 Box Akrilik Premium + Bunga Tema Sage Green & Putih',
-            'gambar' => 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600'
+            'banner' => 'Hidden Box',
+            'gambar' => asset('image/HiddenBox_4.jpeg')
         ],
         [
-            'id' => 105,
-            'nama' => 'Terrarium Ring & Mahar Set',
-            'harga' => 150000,
-            'isi' => '2 Box Kaca List Kuningan Khusus Cincin & Logam Mulia',
-            'gambar' => 'https://images.unsplash.com/photo-1544078751-58fee2d8a03b?w=600'
+            'banner' => 'Hidden Box',
+            'gambar' => asset('image/HiddenBox_5.jpeg')
         ],
         [
-            'id' => 106,
-            'nama' => 'Luxury Mirror Akrilik (6 Box)',
-            'harga' => 385000,
-            'isi' => '6 Box Akrilik dengan Alas Cermin Gold + Jasa Hias',
-            'gambar' => 'https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=600'
+            'banner' => 'Hidden Box',
+            'gambar' => asset('image/HiddenBox_6.jpeg')
         ],
     ];
 
     $katalogJenis2 = [
         [
-            'id' => 201,
-            'nama' => 'Garden Pink',
-            'harga' => 275000,
-            'isi' => '5 Tray Kayu Jati + Tutup Mika Tebal + Dried Flower',
-            'gambar' => 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600'
+            'banner' => 'Crystal Box',
+            'gambar' => asset('image/CrystalBox_1.jpeg')
         ],
         [
-            'id' => 202,
-            'nama' => 'Klasik Rotan Putih (6 Box)',
-            'harga' => 250000,
-            'isi' => '6 Keranjang Rotan Putih + Tutup Mika + Bunga Pastel',
-            'gambar' => 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600'
+            'banner' => 'Crystal Box',
+            'gambar' => asset('image/CrystalBox_2.jpeg')
         ],
         [
-            'id' => 203,
-            'nama' => 'Natural Rotan Anyam (5 Box)',
-            'harga' => 235000,
-            'isi' => '5 Box Rotan Cokelat Natural + Renda & Bunga Kering',
-            'gambar' => 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600'
+            'banner' => 'Crystal Box',
+            'gambar' => asset('image/CrystalBox_3.jpeg')
         ],
         [
-            'id' => 204,
-            'nama' => 'Boho Chic Kayu Pinus (6 Box)',
-            'harga' => 290000,
-            'isi' => '6 Box Kayu Pinus + Dekorasi Pampas & Terracotta',
-            'gambar' => 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=600'
+            'banner' => 'Crystal Box',
+            'gambar' => asset('image/CrystalBox_4.jpeg')
         ],
         [
-            'id' => 205,
-            'nama' => 'Vintage Lace Rotan (4 Box)',
-            'harga' => 210000,
-            'isi' => '4 Keranjang Rotan + Alas Kain Renda + Tutup Mika',
-            'gambar' => 'https://images.unsplash.com/photo-1529636798458-92182e662485?w=600'
+            'banner' => 'Crystal Box',
+            'gambar' => asset('image/CrystalBox_5.jpeg')
         ],
         [
-            'id' => 206,
-            'nama' => 'Javanese Wood Tray (6 Box)',
-            'harga' => 310000,
-            'isi' => '6 Tray Kayu Ukir Klasik + Tutup Mika + Bunga Melati',
-            'gambar' => 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=600'
+            'banner' => 'Crystal Box',
+            'gambar' => asset('image/CrystalBox_6.jpeg')
         ],
     ];
 @endphp
@@ -183,7 +146,7 @@
                 <span class="section-label">KOLEKSI KAMI </span>
                 <h2 class="section-title mb-2">Katalog Seserahan TwinsArt</h2>
                 <p class="section-description mx-auto mb-0" style="max-width: 600px;">
-                    Geser untuk menjelajahi berbagai pilihan paket box seserahan. Seluruh paket sudah termasuk jasa rangkai dan hias bunga.
+                    Geser untuk melihat berbagai pilihan seserahan.
                 </p>
             </div>
         </section>
@@ -195,7 +158,12 @@
                     <div>
                         <span class="section-label">JENIS 01</span>
                         <h3 class="section-title mb-1">Hidden Box</h3>
-                        <p class="text-muted small mb-0">Box seserahan dengan dekorasi bunga artificial dan kain dekorasi. (Geser untuk melihat berdasarkan tema)</p>
+                        <div class="d-flex flex-wrap align-items-center gap-3">
+                            <p class="text-muted small mb-0">Box seserahan dengan dekorasi bunga artificial dan kain dekorasi.</p>
+                            <a href="{{ url('/booking') }}" class="btn btn-primary-custom btn-sm">
+                                Booking
+                            </a>
+                        </div>
                     </div>
 
                     <!-- Tombol Geser Kiri & Kanan -->
@@ -213,33 +181,15 @@
                     <div class="catalog-slider" id="sliderJenis1">
                         @foreach($katalogJenis1 as $item)
                         <div class="catalog-slide-item">
-                            <div class="card product-card h-100 shadow-sm">
+                            <div class="card product-card shadow-sm overflow-hidden"
+                                 onclick="bukaPreviewFoto('{{ $item['gambar'] }}', '{{ $item['banner'] }}')"
+                                 role="button"
+                                 style="cursor: pointer;">
                                 <div class="position-relative">
-                                    <img src="{{ $item['gambar'] }}" class="product-card-img" alt="{{ $item['nama'] }}">
+                                    <img src="{{ $item['gambar'] }}" class="product-card-img" alt="{{ $item['banner'] }}">
                                     <span class="badge bg-white text-dark position-absolute top-0 start-0 m-3 shadow-sm">
-                                        Hidden Box
+                                        {{ $item['banner'] }}
                                     </span>
-                                </div>
-                                <div class="card-body d-flex flex-column p-4">
-                                    <h5 class="fw-semibold mb-2">{{ $item['nama'] }}</h5>
-                                    <p class="text-muted small mb-3 flex-grow-1">{{ $item['isi'] }}</p>
-
-                                    <div class="border-top pt-3">
-                                        <div class="d-flex justify-content-between align-items-center mb-3">
-                                            <span class="text-muted small">Harga Sewa</span>
-                                            <span class="fw-bold fs-6 text-dark">
-                                                Rp {{ number_format($item['harga'], 0, ',', '.') }} <small class="text-muted fw-normal">/ 3 hari</small>
-                                            </span>
-                                        </div>
-                                        <div class="d-flex gap-2">
-                                            <a href="{{ url('/produk/' . $item['id']) }}" class="btn btn-outline-custom btn-sm flex-fill">
-                                                Detail
-                                            </a>
-                                            <a href="{{ url('/booking?paket=' . urlencode($item['nama'])) }}" class="btn btn-primary-custom btn-sm flex-fill">
-                                                Booking
-                                            </a>
-                                        </div>
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -256,7 +206,12 @@
                     <div>
                         <span class="section-label">JENIS 02</span>
                         <h3 class="section-title mb-1">Crystal Box</h3>
-                        <p class="text-muted small mb-0">Box seserahan dengan desain transparan. (Geser untuk melihat berdasarkan tema)</p>
+                        <div class="d-flex flex-wrap align-items-center gap-3">
+                            <p class="text-muted small mb-0">Box seserahan dengan desain transparan.</p>
+                            <a href="{{ url('/booking') }}" class="btn btn-primary-custom btn-sm">
+                                Booking
+                            </a>
+                        </div>
                     </div>
 
                     <!-- Tombol Geser Kiri & Kanan -->
@@ -274,33 +229,15 @@
                     <div class="catalog-slider" id="sliderJenis2">
                         @foreach($katalogJenis2 as $item)
                         <div class="catalog-slide-item">
-                            <div class="card product-card h-100 shadow-sm">
+                            <div class="card product-card shadow-sm overflow-hidden"
+                                 onclick="bukaPreviewFoto('{{ $item['gambar'] }}', '{{ $item['banner'] }}')"
+                                 role="button"
+                                 style="cursor: pointer;">
                                 <div class="position-relative">
-                                    <img src="{{ $item['gambar'] }}" class="product-card-img" alt="{{ $item['nama'] }}">
+                                    <img src="{{ $item['gambar'] }}" class="product-card-img" alt="{{ $item['banner'] }}">
                                     <span class="badge bg-white text-dark position-absolute top-0 start-0 m-3 shadow-sm">
-                                        Crystal Box
+                                        {{ $item['banner'] }}
                                     </span>
-                                </div>
-                                <div class="card-body d-flex flex-column p-4">
-                                    <h5 class="fw-semibold mb-2">{{ $item['nama'] }}</h5>
-                                    <p class="text-muted small mb-3 flex-grow-1">{{ $item['isi'] }}</p>
-
-                                    <div class="border-top pt-3">
-                                        <div class="d-flex justify-content-between align-items-center mb-3">
-                                            <span class="text-muted small">Harga Sewa</span>
-                                            <span class="fw-bold fs-6 text-dark">
-                                                Rp {{ number_format($item['harga'], 0, ',', '.') }} <small class="text-muted fw-normal">/ 3 hari</small>
-                                            </span>
-                                        </div>
-                                        <div class="d-flex gap-2">
-                                            <a href="{{ url('/produk/' . $item['id']) }}" class="btn btn-outline-custom btn-sm flex-fill">
-                                                Detail
-                                            </a>
-                                            <a href="{{ url('/booking?paket=' . urlencode($item['nama'])) }}" class="btn btn-primary-custom btn-sm flex-fill">
-                                                Booking
-                                            </a>
-                                        </div>
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -373,6 +310,30 @@
             </div>
         </div>
     </section>
+
+    <!-- MODAL PREVIEW FOTO -->
+    <div class="modal fade" id="modalPreviewFoto" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-transparent border-0">
+                <div class="modal-body p-0 position-relative text-center">
+                    <button type="button"
+                            class="btn-close btn-close-white position-absolute top-0 end-0 m-3 p-2 bg-dark bg-opacity-75 rounded-circle"
+                            data-bs-dismiss="modal"
+                            aria-label="Tutup"
+                            style="z-index: 10;">
+                    </button>
+
+                    <span id="previewBadge" class="badge bg-white text-dark position-absolute top-0 start-0 m-3 shadow"></span>
+
+                    <img id="previewGambar"
+                         src=""
+                         alt="Preview Seserahan"
+                         class="img-fluid rounded-3 shadow-lg"
+                         style="max-height: 85vh; width: auto; object-fit: contain;">
+                </div>
+            </div>
+        </div>
+    </div>
 
 @endsection
 

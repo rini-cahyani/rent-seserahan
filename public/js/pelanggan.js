@@ -172,3 +172,17 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+
+function bukaPreviewFoto(src, label) {
+    const gambarEl = document.getElementById('previewGambar');
+    const badgeEl = document.getElementById('previewBadge');
+    const modalEl = document.getElementById('modalPreviewFoto');
+
+    if (!gambarEl || !badgeEl || !modalEl) return;
+
+    gambarEl.src = src;
+    badgeEl.textContent = label;
+
+    const modalInstance = bootstrap.Modal.getOrCreateInstance(modalEl);
+    modalInstance.show();
+}
