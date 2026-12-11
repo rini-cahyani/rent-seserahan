@@ -17,7 +17,7 @@
             <span>Cetak Laporan</span>
         </button>
 
-        <button type="button" class="btn-outline-custom" disabled style="opacity: 0.55; cursor: not-allowed;">
+        <button type="button" class="btn-outline-custom";>
             <i data-lucide="file-spreadsheet" size="16"></i>
             <span>Ekspor CSV</span>
         </button>
