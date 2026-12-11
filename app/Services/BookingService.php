@@ -274,7 +274,11 @@ class BookingService
                 ]);
             }
 
-            // TODO: Validasi ketersediaan stok periode melalui StokService setelah dibuat oleh Rini
+            app(StokService::class)->validasiKetersediaan(
+                $items,
+                $periodeStok,
+                $produkTerkunci
+            );
 
             $persenDp = max(1, min(100, self::ambilPengaturanInt('persen_dp', 20)));
             $batasJam = max(1, self::ambilPengaturanInt('batas_pembayaran_jam', 48));

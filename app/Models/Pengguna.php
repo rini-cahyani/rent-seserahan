@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Pengguna extends Model
+class Pengguna extends Authenticatable
 {
     protected $table = 'pengguna';
     protected $primaryKey = 'id_pengguna';
@@ -18,6 +18,7 @@ class Pengguna extends Model
 
     protected $hidden = [
         'password',
+        'remember_token',
     ];
 
     public function pembayaranDiverifikasi(): HasMany

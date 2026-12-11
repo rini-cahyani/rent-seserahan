@@ -186,13 +186,16 @@ class PembayaranController extends Controller
                     'status_pesanan' => BookingService::STATUS_MENUNGGU_VERIFIKASI,
                 ]);
 
+                
                 CatatanStatusPesanan::create([
                     'id_pesanan' => $pesanan->id_pesanan,
                     'status_sebelumnya' => BookingService::STATUS_MENUNGGU_DP,
                     'status_baru' => BookingService::STATUS_MENUNGGU_VERIFIKASI,
+                    'waktu_perubahan' => now(),
                     'pelaku' => 'pelanggan',
-                    'catatan' => 'Pelanggan mengunggah bukti pembayaran DP.',
+                    'keterangan' => 'Pelanggan mengunggah bukti pembayaran DP.',
                 ]);
+
             });
         } catch (\Throwable $e) {
             Storage::disk('public')->delete($pathTersimpan);

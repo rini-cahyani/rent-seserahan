@@ -65,6 +65,14 @@ function initBookingForm() {
 
     const persenDp = Number(config.persenDp || 20);
     const hariBatasKembali = Number(config.hariBatasKembali || 2);
+    const stokUrl = config.stokUrl || '';
+
+    let stokPerProduk = {};
+    let stokSiap = false;
+    let stokLoading = false;
+    let stokError = '';
+    let nomorPermintaanStok = 0;
+    let stokCukup = false;
 
     const itemsContainer = document.getElementById('bookingItemsContainer');
     const itemTemplate = document.getElementById('bookingItemTemplate');
@@ -98,10 +106,69 @@ function initBookingForm() {
         'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'
     ];
 
-    function formatRupiah(nominal) {
-        return 'Rp ' + Math.round(nominal).toLocaleString('id-ID');
+        function formatRupiah(nominal) {
+            return 'Rp ' + Math.round(nominal).toLocaleString('id-ID');
+        }
+        async function loadStock() {
+        const tanggal = tanggalInput ? tanggalInput.value : '';
+
+        if (!stokUrl || !tanggal) {
+        nomorPermintaanStok++;
+        stokSiap = false;
+        stokLoading = false;
+        stokCukup = false;
+        stokPerProduk = {};
+        stokError = !stokUrl ? 'URL pengecekan stok belum tersedia.' : '';
+        updateAll();
+        return;
     }
 
+        const nomorPermintaan = ++nomorPermintaanStok;
+
+        stokLoading = true;
+        stokSiap = false;
+        stokError = '';
+        updateAll();
+
+        try {
+            const url = new URL(stokUrl, window.location.origin);
+            url.searchParams.set('tanggal_acara', tanggal);
+
+            const response = await fetch(url, {
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error('Gagal mengambil informasi stok.');
+            }
+
+            const data = await response.json();
+
+            if (nomorPermintaan !== nomorPermintaanStok) return;
+
+            stokPerProduk = {};
+
+            (data.daftar_stok || []).forEach(function (item) {
+                stokPerProduk[String(item.id_produk)] = item;
+            });
+
+            stokSiap = true;
+        } catch (error) {
+            if (nomorPermintaan !== nomorPermintaanStok) return;
+
+            stokPerProduk = {};
+            stokSiap = false;
+            stokError = 'Informasi stok gagal dimuat. Silakan coba kembali.';
+        } finally {
+            if (nomorPermintaan === nomorPermintaanStok) {
+                stokLoading = false;
+                updateAll();
+            }
+        }
+    }
     function parseDateString(dateStr) {
         if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
         const parts = dateStr.split('-').map(Number);
@@ -279,35 +346,111 @@ function initBookingForm() {
 
         // Update Stock List & Over-stock check
         const overStockMessages = [];
-        if (stockListEl) {
-            stockListEl.innerHTML = products.map(function (p) {
-                const pid = String(p.id_produk);
-                const requested = usedPerProduct[pid] || 0;
-                const remaining = Number(p.stok_fisik || 0) - requested;
-                let stateClass = '';
-                if (remaining < 0) {
-                    stateClass = 'is-over';
-                    overStockMessages.push(p.nama_produk + ' melebihi stok fisik (' + requested + '/' + p.stok_fisik + ' unit).');
-                } else if (remaining <= 2) {
-                    stateClass = 'is-low';
-                }
 
-                return '<li class="stock-list-item">' +
-                    '<span class="stock-product-name">' + escapeHtml(p.nama_produk) + '</span>' +
-                    '<span class="stock-product-count ' + stateClass + '"><strong>' + Math.max(0, remaining) + '</strong> / ' + p.stok_fisik + ' unit</span>' +
-                '</li>';
-            }).join('');
+        if (stockListEl) {
+            if (stokLoading) {
+                stockListEl.innerHTML =
+                    '<li class="text-muted small">Memuat informasi stok...</li>';
+            } else if (!stokSiap) {
+                stockListEl.innerHTML =
+                    '<li class="text-danger small">' +
+                    escapeHtml(stokError || 'Pilih tanggal untuk melihat stok.') +
+                    '</li>';
+            } else {
+                stockListEl.innerHTML = products.map(function (p) {
+                    const pid = String(p.id_produk);
+                    const requested = usedPerProduct[pid] || 0;
+                    const stok = stokPerProduk[pid];
+
+                    if (!stok) {
+                        return '<li class="stock-list-item">' +
+                            '<span class="stock-product-name">' + escapeHtml(p.nama_produk) + '</span>' +
+                            '<span class="stock-product-count">Data stok tidak tersedia</span>' +
+                        '</li>';
+                    }
+
+                    const tersedia = Number(stok.sisa || 0);
+                    const kapasitas = Number(stok.kapasitas || 0);
+                    const remaining = tersedia - requested;
+
+                    let stateClass = '';
+
+                    if (requested > tersedia) {
+                        stateClass = 'is-over';
+
+                        overStockMessages.push(
+                            p.nama_produk + ': stok tersedia ' + tersedia +
+                            ' unit, sedangkan jumlah yang dipilih ' + requested + ' unit.'
+                        );
+                    } else if (remaining <= 2) {
+                        stateClass = 'is-low';
+                    }
+
+                    return '<li class="stock-list-item">' +
+                        '<span class="stock-product-name">' + escapeHtml(p.nama_produk) + '</span>' +
+                        '<span class="stock-product-count ' + stateClass + '">' +
+                            '<strong>' + Math.max(0, remaining) + '</strong> / ' +
+                            kapasitas + ' unit' +
+                        '</span>' +
+                    '</li>';
+                }).join('');
+            }
         }
+        stokCukup = stokSiap &&
+        !stokLoading &&
+        overStockMessages.length === 0 &&
+        products.every(function (p) {
+            return Boolean(stokPerProduk[String(p.id_produk)]);
+        });
 
         if (stockWarningEl) {
-            if (overStockMessages.length > 0) {
-                stockWarningEl.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-1"></i> ' + escapeHtml(overStockMessages.join(' '));
+            if (stokError) {
+                stockWarningEl.textContent = stokError;
+                stockWarningEl.classList.add('show');
+            } else if (stokLoading) {
+                stockWarningEl.textContent = 'Sedang memeriksa ketersediaan stok...';
+                stockWarningEl.classList.add('show');
+            } else if (overStockMessages.length > 0) {
+                stockWarningEl.textContent = overStockMessages.join(' ');
                 stockWarningEl.classList.add('show');
             } else {
                 stockWarningEl.classList.remove('show');
                 stockWarningEl.textContent = '';
             }
         }
+
+        if (submitBtn) {
+            submitBtn.disabled = !stokCukup;
+        }
+        // if (stockListEl) {
+        //     stockListEl.innerHTML = products.map(function (p) {
+        //         const pid = String(p.id_produk);
+        //         const requested = usedPerProduct[pid] || 0;
+        //         const remaining = Number(p.stok_fisik || 0) - requested;
+        //         let stateClass = '';
+        //         if (remaining < 0) {
+        //             stateClass = 'is-over';
+        //             overStockMessages.push(p.nama_produk + ' melebihi stok fisik (' + requested + '/' + p.stok_fisik + ' unit).');
+        //         } else if (remaining <= 2) {
+        //             stateClass = 'is-low';
+        //         }
+
+        //         return '<li class="stock-list-item">' +
+        //             '<span class="stock-product-name">' + escapeHtml(p.nama_produk) + '</span>' +
+        //             '<span class="stock-product-count ' + stateClass + '"><strong>' + Math.max(0, remaining) + '</strong> / ' + p.stok_fisik + ' unit</span>' +
+        //         '</li>';
+        //     }).join('');
+        // }
+
+        // if (stockWarningEl) {
+        //     if (overStockMessages.length > 0) {
+        //         stockWarningEl.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-1"></i> ' + escapeHtml(overStockMessages.join(' '));
+        //         stockWarningEl.classList.add('show');
+        //     } else {
+        //         stockWarningEl.classList.remove('show');
+        //         stockWarningEl.textContent = '';
+        //     }
+        // }
     }
 
     function bindRowEvents(row) {
@@ -351,9 +494,12 @@ function initBookingForm() {
     }
 
     // Bind date & metode pengambilan
-    if (tanggalInput) {
-        tanggalInput.addEventListener('change', updateAll);
-    }
+if (tanggalInput) {
+    tanggalInput.addEventListener('change', function () {
+        updateAll();
+        loadStock();
+    });
+}
 
     methodRadios.forEach(function (radio) {
         radio.addEventListener('change', syncMetodePengambilan);
@@ -423,22 +569,50 @@ function initBookingForm() {
             });
         }
     }
-
     form.addEventListener('submit', function (event) {
-        if (confirmModal && !isBookingConfirmed) {
-            event.preventDefault();
-            if (!form.checkValidity()) {
-                form.reportValidity();
-                return;
-            }
-            openConfirmModal();
+    if (!stokCukup) {
+        event.preventDefault();
+
+        if (stockWarningEl) {
+            stockWarningEl.textContent =
+                'Booking belum dapat dikirim. Pastikan stok sudah berhasil diperiksa dan jumlah pesanan tersedia.';
+            stockWarningEl.classList.add('show');
+        }
+
+        return;
+    }
+
+    if (confirmModal && !isBookingConfirmed) {
+        event.preventDefault();
+
+        if (!form.checkValidity()) {
+            form.reportValidity();
             return;
         }
-        setSubmittingState();
-    });
+
+        openConfirmModal();
+        return;
+    }
+
+    setSubmittingState();
+});
+
+    // form.addEventListener('submit', function (event) {
+    //     if (confirmModal && !isBookingConfirmed) {
+    //         event.preventDefault();
+    //         if (!form.checkValidity()) {
+    //             form.reportValidity();
+    //             return;
+    //         }
+    //         openConfirmModal();
+    //         return;
+    //     }
+    //     setSubmittingState();
+    // });
 
     syncMetodePengambilan();
     updateAll();
+    loadStock();
 }
 
 function initPaymentUpload() {

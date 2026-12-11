@@ -105,16 +105,17 @@
                 </ul>
             </div>
             
-            <div class="sidebar-footer">
-                <div class="admin-name">Admin TwinsArt</div>
-                <div class="admin-username">admin.twinsart</div>
-                <div class="sidebar-footer-actions">
-                    <a href="#">Ganti Password</a>
-                    <a href="#" class="d-inline-flex align-items-center gap-1 text-dark">
-                        <i data-lucide="log-out" size="14"></i> Keluar
-                    </a>
-                </div>
-            </div>
+            <div class="sidebar-footer-actions">
+            <a href="#">Ganti Password</a>
+
+            <form action="{{ route('admin.logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="btn btn-link p-0 text-dark text-decoration-none d-inline-flex align-items-center gap-1">
+                    <i data-lucide="log-out" size="14"></i>
+                    Keluar
+                </button>
+            </form>
+        </div>
         </aside>
 
         {{-- KONTEN UTAMA KANAN --}}

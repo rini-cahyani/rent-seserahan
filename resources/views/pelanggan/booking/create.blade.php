@@ -120,7 +120,10 @@
                                     <div class="stock-box-title" id="stockPeriodLabel">
                                         STOK TERSEDIA
                                     </div>
-                                    <ul class="stock-list" id="stockList">
+                                        <ul class="stock-list" id="stockList">
+                                            <li class="text-muted small">Memuat informasi stok...</li>
+                                        </ul>
+                                    <!-- <ul class="stock-list" id="stockList">
                                         @forelse ($daftarProduk as $produk)
                                             <li class="stock-list-item">
                                                 <span class="stock-product-name">{{ $produk['nama_produk'] }}</span>
@@ -131,7 +134,7 @@
                                         @empty
                                             <li class="text-muted small">Belum ada data stok produk.</li>
                                         @endforelse
-                                    </ul>
+                                    </ul> -->
                                 </div>
                             </div>
                         </div>
@@ -573,6 +576,7 @@
         'products' => $daftarProduk,
         'persenDp' => $persenDp,
         'hariBatasKembali' => $hariBatasKembali,
+        'stokUrl' => route('booking.cek-stok'),
     ];
 @endphp
 <script id="bookingConfig" type="application/json">@json($bookingConfig)</script>

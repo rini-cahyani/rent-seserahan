@@ -83,9 +83,11 @@ class DashboardController extends Controller
 
         if ($pengingatH7) {
             $pengingatH7->id             = $pengingatH7->id_pesanan;
+            $pengingatH7->no_whatsapp    = $pengingatH7->nomor_whatsapp;
             $pengingatH7->kode_pesanan   = $pengingatH7->kode_booking;
             $pengingatH7->tanggal_acara  = Carbon::parse($pengingatH7->tanggal_acara)->translatedFormat('j M Y');
             $pengingatH7->ringkasan_unit = $this->getRingkasanUnit($pengingatH7->id_pesanan);
+
         }
 
         // 5. Tabel Daftar Booking Terbaru (5 Terdekat)

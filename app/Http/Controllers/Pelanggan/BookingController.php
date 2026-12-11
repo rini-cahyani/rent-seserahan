@@ -55,6 +55,40 @@ class BookingController extends Controller
         return view('pelanggan.booking.create', $dataView);
     }
 
+    public function cekStok(Request $request): JsonResponse
+    {
+        $request->validate([
+            'tanggal_acara' => ['required', 'date_format:Y-m-d'],
+        ]);
+
+        $tanggalAcara = Carbon::parse(
+            $request->tanggal_acara,
+            'Asia/Jakarta'
+        )->startOfDay();
+
+        $periodeStok = $this->bookingService->tentukanPeriodeStok(
+            $tanggalAcara
+        );
+
+        $daftarProduk = Produk::where('status_produk', 'aktif')
+            ->orderBy('id_produk')
+            ->get();
+
+        $stokService = app(\App\Services\StokService::class);
+
+        $daftarStok = $daftarProduk->map(function ($produk) use (
+            $stokService,
+            $periodeStok
+        ) {
+            return $stokService->ringkasan($produk, $periodeStok);
+        });
+
+        return response()->json([
+            'periode_stok' => $periodeStok->toDateString(),
+            'daftar_stok' => $daftarStok,
+        ]);
+    }
+
     public function store(Request $request): RedirectResponse|JsonResponse
     {
         $payload = $this->validasiInputBooking($request);
